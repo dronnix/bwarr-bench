@@ -147,12 +147,23 @@ The insert side follows case 1: bwarr uses its blind `Insert` (no duplicate chec
 btree uses `ReplaceOrInsert`, its only insert. The inserted keys are new, so both do
 the same useful work.
 
-In the results the two libraries are close at every size: bwarr is 1-9% faster, from
-10.2 vs 10.3 ms at 100K to 873 vs 933 ms at 4M. bwarr's slower `Get` is balanced by its
-faster `Insert`, and its `Delete` is on par with btree. Memory behaviour differs a lot:
-bwarr makes about 9 allocations per run but they total 8 bytes per element (34 MB at
-4M), because merges rebuild whole levels; btree makes about N/200 small node
+In the results the two libraries are close at every size: bwarr is 2-12% faster, from
+9.9 vs 10.1 ms at 100K to 865 vs 914 ms at 4M. bwarr's slower `Get` is balanced by its
+faster `Insert`, and its `Delete` is on par with btree.
+
+Memory behaviour differs a lot. bwarr makes about 9 allocations per run, but they total
+34 MB at 4M. All of them belong to one new top segment. bwarr deletes lazily: a deleted
+element keeps its slot until half of its segment is deleted, so the number of used slots
+grows during the run even though the number of live elements stays near N. When it
+crosses the next power of two, bwarr allocates one segment of that size (2^22 slots of
+8 bytes at 4M) plus the bit set that marks deleted slots. Merges work in place and
+allocate nothing. btree grows in small steps instead: it makes about N/200 small node
 allocations (20K at 4M) totalling 6 MB.
+
+The bwarr figure depends on N. Every size in this benchmark is close enough below a
+power of two to cross it during the run. A size just above a power of two would not
+reach the next one, and bwarr would allocate nothing. Note also that these numbers are
+memory allocated during the timed run, not the total memory held by the structure.
 
 **What's measured:** time, allocations and bytes per operation (as in case 1), where one
 operation is the whole sequence of N mixed operations
