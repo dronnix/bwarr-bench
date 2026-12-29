@@ -139,31 +139,33 @@ Measures the time to delete N values from a pre-populated data structure. Each v
 Measures a mix of operations on a structure that is pre-populated with N random keys.
 The workload applies N operations in total: N/3 inserts of new random keys, N/3 lookups
 of existing keys and N/3 deletes of existing keys. The three kinds are interleaved in a
-seeded random order, so the structure stays at about N elements the whole time and the
-graph is comparable with the single-operation graphs above. Every lookup and every
-delete hits an existing key.
+seeded random order, so the structure stays at about N elements the whole time. Every
+lookup and every delete hits an existing key.
+
+This benchmark uses its own dataset sizes: 150K, 300K, 600K, 1.2M, 2.4M and 4.8M
+elements. The reason is explained with the memory results below.
 
 The insert side follows case 1: bwarr uses its blind `Insert` (no duplicate check) and
 btree uses `ReplaceOrInsert`, its only insert. The inserted keys are new, so both do
 the same useful work.
 
-In the results the two libraries are close at every size: bwarr is 2-12% faster, from
-9.9 vs 10.1 ms at 100K to 865 vs 914 ms at 4M. bwarr's slower `Get` is balanced by its
-faster `Insert`, and its `Delete` is on par with btree.
+In time bwarr is faster at every size, by 6% to 20%: from 14.1 vs 16.8 ms at 150K to
+1130 vs 1287 ms at 4.8M. bwarr's slower `Get` is balanced by its faster `Insert`, and
+its `Delete` is on par with btree.
 
-Memory behaviour differs a lot. bwarr makes about 9 allocations per run, but they total
-34 MB at 4M. All of them belong to one new top segment. bwarr deletes lazily: a deleted
-element keeps its slot until half of its segment is deleted, so the number of used slots
-grows during the run even though the number of live elements stays near N. When it
-crosses the next power of two, bwarr allocates one segment of that size (2^22 slots of
-8 bytes at 4M) plus the bit set that marks deleted slots. Merges work in place and
-allocate nothing. btree grows in small steps instead: it makes about N/200 small node
-allocations (20K at 4M) totalling 6 MB.
+Memory behaviour differs a lot. During the run bwarr allocates nothing: all its
+segments already exist, and merges work in place. btree makes about N/200 small node
+allocations (26K at 4.8M) totalling 8 MB.
 
-The bwarr figure depends on N. Every size in this benchmark is close enough below a
-power of two to cross it during the run. A size just above a power of two would not
-reach the next one, and bwarr would allocate nothing. Note also that these numbers are
-memory allocated during the timed run, not the total memory held by the structure.
+The bwarr figures depend on N. bwarr deletes lazily: a deleted element keeps its slot
+until half of its segment is deleted, so the number of used slots grows by up to N/3
+during the run even though the number of live elements stays near N. If that number
+reaches the next power of two, bwarr allocates one new top segment of that size. For
+example, at N = 4,000,000 that segment takes 34 MB: 2^22 slots of 8 bytes plus the bit
+set that marks deleted slots. Each size in this benchmark sits a little above a power of
+two, so N + N/3 stays below the next one and no new top segment is needed. Note also
+that these numbers are memory allocated during the timed run, not the total memory held
+by the structure.
 
 **What's measured:** time, allocations and bytes per operation (as in case 1), where one
 operation is the whole sequence of N mixed operations

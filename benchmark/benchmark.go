@@ -59,7 +59,9 @@ type Comparison struct {
 	// Dataset generates the InitValues for a run of n elements. nil means the default
 	// shared dataset of unique random values.
 	Dataset func(n int) []int64
-	Runs    []Run
+	// Sizes are the dataset sizes of this comparison. nil means the standard sizes.
+	Sizes []int
+	Runs  []Run
 }
 
 // Run represents a single benchmark run with specific parameters and one result per Series.
@@ -464,6 +466,25 @@ func GenerateRandomDataset(count int, seed, maxValue int64) []int64 {
 
 // mixedOpKinds is the number of operation kinds in the mixed workload.
 const mixedOpKinds = 3
+
+// Dataset sizes of the mixed workload. They differ from the standard sizes on purpose.
+// bwarr deletes lazily, so its number of used slots grows by up to n/3 during a run. If
+// that number reaches the next power of two, bwarr allocates a whole new top segment,
+// which doubles its memory. Each size here sits a little above a power of two, so
+// n + n/3 stays below the next one and no new top segment is needed.
+const (
+	mixedSize150K = 150_000
+	mixedSize300K = 300_000
+	mixedSize600K = 600_000
+	mixedSize1M2  = 1_200_000
+	mixedSize2M4  = 2_400_000
+	mixedSize4M8  = 4_800_000
+)
+
+// MixedSizes returns the dataset sizes of the mixed workload.
+func MixedSizes() []int {
+	return []int{mixedSize150K, mixedSize300K, mixedSize600K, mixedSize1M2, mixedSize2M4, mixedSize4M8}
+}
 
 // GenerateMixedDataset returns n + n/3 random keys for the mixed workload. The first n
 // are identical to the shared random dataset (same seed, same sequence) and

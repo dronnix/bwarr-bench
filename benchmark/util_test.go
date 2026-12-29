@@ -2,6 +2,7 @@ package benchmark
 
 import (
 	"math"
+	"math/bits"
 	"slices"
 	"testing"
 	"time"
@@ -259,6 +260,18 @@ func TestMixedBenchesRun(t *testing.T) {
 		r := testing.Benchmark(func(b *testing.B) { f(b, params) }) //nolint:thelper // Test-side runner
 		if r.N == 0 {
 			t.Errorf("%s: benchmark did not run (N = 0)", name)
+		}
+	}
+}
+
+// TestMixedSizes_StayBelowNextPowerOfTwo guards the reason the mixed workload has its own
+// sizes: n live keys plus n/3 inserted ones must stay below the next power of two, so
+// bwarr does not have to allocate a new top segment during the run.
+func TestMixedSizes_StayBelowNextPowerOfTwo(t *testing.T) {
+	for _, n := range MixedSizes() {
+		next := 1 << bits.Len(uint(n))
+		if peak := n + n/mixedOpKinds; peak >= next {
+			t.Errorf("size %d: peak of %d used slots reaches the next power of two %d", n, peak, next)
 		}
 	}
 }

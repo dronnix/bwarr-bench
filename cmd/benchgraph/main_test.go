@@ -270,6 +270,24 @@ func TestAttachRuns_SharesDatasets(t *testing.T) {
 	}
 }
 
+func TestAttachRuns_OwnSizes(t *testing.T) {
+	own := []int{3000, 6000}
+	comps := []benchmark.Comparison{{FileName: fileInsert}, {FileName: fileGet, Sizes: own}}
+	attachRuns(comps)
+
+	if got, want := len(comps[0].Runs), len(standardSizes()); got != want {
+		t.Errorf("comparison without Sizes: %d runs, want %d", got, want)
+	}
+	if len(comps[1].Runs) != len(own) {
+		t.Fatalf("comparison with Sizes: %d runs, want %d", len(comps[1].Runs), len(own))
+	}
+	for j, r := range comps[1].Runs {
+		if r.ElementsToApply != own[j] || len(r.InitValues) != own[j] {
+			t.Errorf("run %d has %d elements / %d values, want %d", j, r.ElementsToApply, len(r.InitValues), own[j])
+		}
+	}
+}
+
 func TestAttachRuns_OwnDataset(t *testing.T) {
 	comps := []benchmark.Comparison{
 		{FileName: fileInsert},

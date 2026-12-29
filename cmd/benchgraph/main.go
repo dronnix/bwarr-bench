@@ -140,16 +140,20 @@ func main() {
 	log.Printf("Done! Generated %d graphs", graphCount)
 }
 
-// attachRuns gives every comparison one Run per standard size. The default random
+// attachRuns gives every comparison one Run per size: its own Sizes if it has them,
+// the standard sizes otherwise. The default random
 // dataset for each size is generated once and shared by all comparisons that use it
 // (they only read it), so the cost is one copy of each size instead of one per
 // comparison, and nothing is allocated for comparisons that were filtered out.
 // A comparison with its own Dataset generator gets its own values.
 func attachRuns(comparisons []benchmark.Comparison) {
-	sizes := standardSizes()
-	random := make(map[int][]int64, len(sizes))
+	random := make(map[int][]int64, len(standardSizes()))
 	for i := range comparisons {
 		comp := &comparisons[i]
+		sizes := comp.Sizes
+		if sizes == nil {
+			sizes = standardSizes()
+		}
 		runs := make([]benchmark.Run, 0, len(sizes))
 		for _, n := range sizes {
 			var values []int64
@@ -241,6 +245,7 @@ func buildComparisons() []benchmark.Comparison {
 			Name:     "Mixed workload: Insert, Get, Delete (1:1:1)",
 			FileName: "mixed_insert_get_delete",
 			Dataset:  benchmark.GenerateMixedDataset,
+			Sizes:    benchmark.MixedSizes(),
 			Series: []benchmark.Series{
 				{Name: seriesBwarr, Func: benchmark.BenchBWArrMixed},
 				{Name: seriesBtreeReplaceOrInsert, Func: benchmark.BenchBTreeMixed},
