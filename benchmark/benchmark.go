@@ -43,6 +43,46 @@ func newBWArrFromSlice(values []int64) *bwarr.BWArr[int64] {
 // GC cycles triggered by allocations inside the timed section are left in place: they
 // are a real cost of the operation under test.
 
+// HeldBytesMetric is the unit of the custom benchmark metric for held memory: the bytes
+// of live heap a data structure occupies after the timed operation, with garbage
+// already collected. B/op is a different thing: it counts every byte allocated during
+// the timed section, including bytes that were freed again.
+const HeldBytesMetric = "held-B/op"
+
+// heldMeter measures the memory held by the data structure of each benchmark
+// iteration and reports the mean as HeldBytesMetric. Both of its measuring calls run a
+// full GC and must be made while the timer is stopped.
+type heldMeter struct {
+	base uint64 // Live heap before the structure of the current iteration was created
+	sum  uint64 // Sum of held bytes over all iterations
+}
+
+// liveHeap returns the bytes of live heap objects after a full GC.
+func liveHeap() uint64 {
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+// begin records the live heap before the structure is created. Its GC also does the job
+// described above: it collects the garbage of the previous iteration.
+func (h *heldMeter) begin() { h.base = liveHeap() }
+
+// end adds the live heap growth since begin. The structure must still be reachable:
+// follow the call with runtime.KeepAlive.
+func (h *heldMeter) end() {
+	if live := liveHeap(); live > h.base {
+		h.sum += live - h.base
+	}
+}
+
+// report publishes the mean held bytes per iteration.
+func (h *heldMeter) report(b *testing.B) {
+	b.Helper()
+	b.ReportMetric(float64(h.sum)/float64(b.N), HeldBytesMetric)
+}
+
 // Series is one line on a graph: a named implementation of the operation under test.
 type Series struct {
 	Name string // Legend label, e.g. "bwarr" or "btree (key+value)"
@@ -55,6 +95,7 @@ type Comparison struct {
 	Name          string   // Human-readable title used on graphs
 	FileName      string   // Base name for output files; derived from Name when empty
 	MeasureAllocs bool     // Whether to measure allocations
+	MeasureHeld   bool     // Whether to graph held memory; every Series must report HeldBytesMetric
 	Series        []Series // Implementations under comparison, in legend order
 	// Dataset generates the InitValues for a run of n elements. nil means the default
 	// shared dataset of unique random values.
@@ -85,6 +126,7 @@ type Result struct {
 	ExecTimeStdDev  time.Duration             // Sample standard deviation of time per operation
 	AllocsPerOp     uint64                    // Mean number of allocations per operation
 	AllocBytesPerOp uint64                    // Mean bytes allocated per operation
+	HeldBytesPerOp  uint64                    // Mean bytes held after the operation (HeldBytesMetric); 0 if not reported
 	Samples         []testing.BenchmarkResult // Raw result of every repetition, in benchstat-compatible form
 }
 
@@ -132,8 +174,8 @@ func Aggregate(samples []testing.BenchmarkResult) Result {
 	}
 
 	var (
-		sumNs, sumAllocs, sumBytes float64
-		minNs, maxNs               = math.Inf(1), math.Inf(-1)
+		sumNs, sumAllocs, sumBytes, sumHeld float64
+		minNs, maxNs                        = math.Inf(1), math.Inf(-1)
 	)
 	for _, s := range samples {
 		ns := float64(s.NsPerOp())
@@ -142,6 +184,7 @@ func Aggregate(samples []testing.BenchmarkResult) Result {
 		maxNs = math.Max(maxNs, ns)
 		sumAllocs += float64(s.AllocsPerOp())
 		sumBytes += float64(s.AllocedBytesPerOp())
+		sumHeld += s.Extra[HeldBytesMetric]
 	}
 	mean := sumNs / float64(n)
 
@@ -162,6 +205,7 @@ func Aggregate(samples []testing.BenchmarkResult) Result {
 		ExecTimeStdDev:  time.Duration(stddev),
 		AllocsPerOp:     uint64(math.Round(sumAllocs / float64(n))), //nolint:gosec // AllocsPerOp is never negative
 		AllocBytesPerOp: uint64(math.Round(sumBytes / float64(n))),  //nolint:gosec // AllocedBytesPerOp is never negative
+		HeldBytesPerOp:  uint64(math.Round(sumHeld / float64(n))),   //nolint:gosec // Held bytes are never negative
 		Samples:         samples,
 	}
 }
@@ -185,18 +229,24 @@ func BenchBWArrInsert(b *testing.B, params Params) {
 	b.ResetTimer()
 
 	// Run b.N iterations (controlled by testing.B framework)
+	var held heldMeter
 	for range b.N {
 		// Stop timer during bwa creation (setup, not measured)
 		b.StopTimer()
+		held.begin()
 		bwa := bwarr.New(cmp.Compare[int64], 0)
-		runtime.GC()
 		b.StartTimer()
 
 		// Measured operation: Insert all values into fresh tree
 		for _, v := range values {
 			bwa.Insert(v)
 		}
+
+		b.StopTimer()
+		held.end()
+		runtime.KeepAlive(bwa)
 	}
+	held.report(b)
 }
 
 // BenchBTreeInsert benchmarks btree insert operations with a pre-generated dataset.
@@ -211,18 +261,24 @@ func BenchBTreeInsert(b *testing.B, params Params) {
 	b.ResetTimer()
 
 	// Run b.N iterations (controlled by testing.B framework)
+	var held heldMeter
 	for range b.N {
 		// Stop timer during tree creation (setup, not measured)
 		b.StopTimer()
+		held.begin()
 		tree := btree.NewOrderedG[int64](BTreeDegree)
-		runtime.GC()
 		b.StartTimer()
 
 		// Measured operation: Insert all values into fresh tree
 		for _, v := range values {
 			tree.ReplaceOrInsert(v)
 		}
+
+		b.StopTimer()
+		held.end()
+		runtime.KeepAlive(tree)
 	}
+	held.report(b)
 }
 
 // ---------------------------------------------------------------------------
@@ -240,16 +296,22 @@ func BenchBWArrReplaceOrInsert(b *testing.B, params Params) {
 	b.ReportAllocs()
 	b.ResetTimer()
 
+	var held heldMeter
 	for range b.N {
 		b.StopTimer()
+		held.begin()
 		bwa := bwarr.New(cmp.Compare[int64], 0)
-		runtime.GC()
 		b.StartTimer()
 
 		for _, v := range values {
 			bwa.ReplaceOrInsert(v)
 		}
+
+		b.StopTimer()
+		held.end()
+		runtime.KeepAlive(bwa)
 	}
+	held.report(b)
 }
 
 // ---------------------------------------------------------------------------
@@ -563,9 +625,11 @@ func BenchBWArrMixed(b *testing.B, params Params) {
 	b.ReportAllocs()
 	b.ResetTimer()
 
+	var held heldMeter
 	for range b.N {
 		// Fresh pre-populated structure per iteration, outside the timer.
 		b.StopTimer()
+		held.begin()
 		bwa := newBWArrFromSlice(w.base)
 		runtime.GC()
 		b.StartTimer()
@@ -588,7 +652,12 @@ func BenchBWArrMixed(b *testing.B, params Params) {
 				di++
 			}
 		}
+
+		b.StopTimer()
+		held.end()
+		runtime.KeepAlive(bwa)
 	}
+	held.report(b)
 }
 
 // BenchBTreeMixed benchmarks the mixed workload on btree: ReplaceOrInsert, Get, Delete.
@@ -599,9 +668,11 @@ func BenchBTreeMixed(b *testing.B, params Params) {
 	b.ReportAllocs()
 	b.ResetTimer()
 
+	var held heldMeter
 	for range b.N {
 		// Fresh pre-populated structure per iteration, outside the timer.
 		b.StopTimer()
+		held.begin()
 		tree := btree.NewOrderedG[int64](BTreeDegree)
 		for _, v := range w.base {
 			tree.ReplaceOrInsert(v)
@@ -627,5 +698,10 @@ func BenchBTreeMixed(b *testing.B, params Params) {
 				di++
 			}
 		}
+
+		b.StopTimer()
+		held.end()
+		runtime.KeepAlive(tree)
 	}
+	held.report(b)
 }

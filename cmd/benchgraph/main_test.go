@@ -488,3 +488,14 @@ func TestSizeLabel(t *testing.T) {
 		seen[label] = n
 	}
 }
+
+func TestNewSeries_HeldMetricIsTotalMegabytes(t *testing.T) {
+	runs := []benchmark.Run{{
+		Params:  benchmark.Params{ElementsToApply: 1000},
+		Results: []benchmark.Result{{HeldBytesPerOp: 3 << 20}},
+	}}
+	s := newSeries(runs, 0, heldMetric())
+	if got := s.XYs[0].Y; got != 3 {
+		t.Errorf("held memory = %v MB, want 3", got)
+	}
+}

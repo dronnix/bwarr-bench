@@ -126,6 +126,12 @@ func main() {
 				}{"_bytes", bytesMetric()},
 			)
 		}
+		if comp.MeasureHeld {
+			graphs = append(graphs, struct {
+				suffix string
+				metric metric
+			}{"_held", heldMetric()})
+		}
 
 		for _, g := range graphs {
 			path := filepath.Join(imagesDir, fileBase(comp)+g.suffix+".png")
@@ -189,6 +195,7 @@ func buildComparisons() []benchmark.Comparison {
 				{Name: seriesBtreeReplaceOrInsert, Func: benchmark.BenchBTreeInsert},
 			},
 			MeasureAllocs: true,
+			MeasureHeld:   true,
 		},
 		{
 			Name: "ReplaceOrInsert (unique collection)",
@@ -252,6 +259,7 @@ func buildComparisons() []benchmark.Comparison {
 				{Name: seriesBtreeReplaceOrInsert, Func: benchmark.BenchBTreeMixed},
 			},
 			MeasureAllocs: true,
+			MeasureHeld:   true,
 		},
 	}
 }
