@@ -270,6 +270,24 @@ func TestAttachRuns_SharesDatasets(t *testing.T) {
 	}
 }
 
+func TestAttachRuns_OwnSizes(t *testing.T) {
+	own := []int{3000, 6000}
+	comps := []benchmark.Comparison{{FileName: fileInsert}, {FileName: fileGet, Sizes: own}}
+	attachRuns(comps)
+
+	if got, want := len(comps[0].Runs), len(standardSizes()); got != want {
+		t.Errorf("comparison without Sizes: %d runs, want %d", got, want)
+	}
+	if len(comps[1].Runs) != len(own) {
+		t.Fatalf("comparison with Sizes: %d runs, want %d", len(comps[1].Runs), len(own))
+	}
+	for j, r := range comps[1].Runs {
+		if r.ElementsToApply != own[j] || len(r.InitValues) != own[j] {
+			t.Errorf("run %d has %d elements / %d values, want %d", j, r.ElementsToApply, len(r.InitValues), own[j])
+		}
+	}
+}
+
 func TestAttachRuns_OwnDataset(t *testing.T) {
 	comps := []benchmark.Comparison{
 		{FileName: fileInsert},
@@ -440,5 +458,33 @@ func TestPrintComparisons(t *testing.T) {
 	}
 	if !strings.HasPrefix(lines[0], fileInsert+"\t") {
 		t.Errorf("first line = %q, want it to start with the insert file name", lines[0])
+	}
+}
+
+func TestSizeLabel(t *testing.T) {
+	cases := []struct {
+		n    int
+		want string
+	}{
+		{100_000, "100K"},
+		{4_800_000, "4800K"},
+		{1000, "1K"},
+		{1500, "1500"}, // Must not collide with 1000
+		{999, "999"},
+	}
+	for _, c := range cases {
+		if got := sizeLabel(c.n); got != c.want {
+			t.Errorf("sizeLabel(%d) = %q, want %q", c.n, got, c.want)
+		}
+	}
+
+	// Every size in use keeps a distinct label.
+	seen := map[string]int{}
+	for _, n := range append(standardSizes(), benchmark.MixedSizes()...) {
+		label := sizeLabel(n)
+		if prev, ok := seen[label]; ok && prev != n {
+			t.Errorf("sizes %d and %d share the label %q", prev, n, label)
+		}
+		seen[label] = n
 	}
 }

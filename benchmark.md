@@ -132,6 +132,56 @@ Measures the time to delete N values from a pre-populated data structure. Each v
 
 ---
 
+## Mixed Workload
+
+### Insert, Get, Delete in ratio 1:1:1
+
+Measures a mix of operations on a structure that is pre-populated with N random keys.
+The workload applies N operations in total: N/3 inserts of new random keys, N/3 lookups
+of existing keys and N/3 deletes of existing keys. The three kinds are interleaved in a
+seeded random order, so the structure stays at about N elements the whole time. Every
+lookup and every delete hits an existing key. These keys are a seeded random sample of
+all pre-populated keys, so they do not depend on the order in which the keys were
+inserted.
+
+This benchmark uses its own dataset sizes: 150K, 300K, 600K, 1.2M, 2.4M and 4.8M
+elements. The reason is explained with the memory results below.
+
+The insert side follows case 1: bwarr uses its blind `Insert` (no duplicate check) and
+btree uses `ReplaceOrInsert`, its only insert. The inserted keys are new, so both do
+the same useful work.
+
+In time the two libraries are close. bwarr is 5% faster at 150K (15.9 vs 16.7 ms) and
+they are equal at 300K. From 600K up btree is faster: by 3% to 5% up to 2.4M (184 vs
+179 ms at 1.2M) and by 10% at 4.8M (1241 vs 1128 ms). bwarr's slower `Get` is mostly
+balanced by its faster `Insert`, and its `Delete` is on par with btree.
+
+Memory behaviour differs a lot. During the run bwarr allocates nothing: all its
+segments already exist, and merges work in place. btree makes about N/200 small node
+allocations (24K at 4.8M) totalling 7.5 MB.
+
+The bwarr figures depend on N. bwarr deletes lazily: a deleted element keeps its slot
+until half of its segment is deleted, so the number of used slots grows by up to N/3
+during the run even though the number of live elements stays near N. If that number
+reaches the next power of two, bwarr allocates one new top segment of that size. For
+example, at N = 4,000,000 that segment takes 34 MB: 2^22 slots of 8 bytes plus the bit
+set that marks deleted slots. Each size in this benchmark sits a little above a power of
+two, so N + N/3 stays below the next one and no new top segment is needed. Note also
+that these numbers are memory allocated during the timed run, not the total memory held
+by the structure.
+
+**What's measured:** time, allocations and bytes per operation (as in case 1), where one
+operation is the whole sequence of N mixed operations
+
+**Setup:** fresh data structure pre-populated with N keys for each iteration, then a full
+GC, then timing starts
+
+![Time Performance](images/mixed_insert_get_delete.png)
+![Allocations per Operation](images/mixed_insert_get_delete_allocs.png)
+![Allocated Bytes per Operation (KB)](images/mixed_insert_get_delete_bytes.png)
+
+---
+
 ## Running Benchmarks
 
 To regenerate these graphs:

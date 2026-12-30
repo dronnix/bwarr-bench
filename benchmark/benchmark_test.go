@@ -33,11 +33,25 @@ func randomDataset(n int) []int64 {
 	return GenerateRandomDataset(n, Seed, math.MaxInt64)
 }
 
+// mixedSizes drives the mixed workload benchmarks; see MixedSizes for the reason.
+func mixedSizes() []sizeCase {
+	return []sizeCase{
+		{"150K", mixedSize150K}, {"300K", mixedSize300K}, {"600K", mixedSize600K},
+		{"1.2M", mixedSize1M2}, {"2.4M", mixedSize2M4}, {"4.8M", mixedSize4M8},
+	}
+}
+
 // benchDataset runs f as a sub-benchmark per standard size with a dataset from gen.
 // Sub-benchmark names are the sizes, so `-bench='Insert/1M$'` selects one point.
 func benchDataset(b *testing.B, f Func, gen func(n int) []int64) {
 	b.Helper()
-	for _, s := range standardSizes() {
+	benchSizes(b, f, gen, standardSizes())
+}
+
+// benchSizes runs f as a sub-benchmark per given size with a dataset from gen.
+func benchSizes(b *testing.B, f Func, gen func(n int) []int64, sizes []sizeCase) {
+	b.Helper()
+	for _, s := range sizes {
 		b.Run(s.name, func(b *testing.B) {
 			f(b, Params{ElementsToApply: s.n, InitValues: gen(s.n)})
 		})
@@ -101,3 +115,14 @@ func BenchmarkBTree_UnorderedIterate(b *testing.B) { benchValues(b, BenchBTreeOr
 
 func BenchmarkBWArr_Delete(b *testing.B) { benchValues(b, BenchBWArrDelete) }
 func BenchmarkBTree_Delete(b *testing.B) { benchValues(b, BenchBTreeDelete) }
+
+// Mixed workload: N/3 inserts, N/3 gets, N/3 deletes in seeded random order on a
+// structure pre-populated with N keys. Insert flavor as in case 1. Runs at its own sizes.
+
+func BenchmarkBWArr_Mixed(b *testing.B) {
+	benchSizes(b, BenchBWArrMixed, GenerateMixedDataset, mixedSizes())
+}
+
+func BenchmarkBTree_Mixed(b *testing.B) {
+	benchSizes(b, BenchBTreeMixed, GenerateMixedDataset, mixedSizes())
+}

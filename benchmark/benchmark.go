@@ -59,7 +59,9 @@ type Comparison struct {
 	// Dataset generates the InitValues for a run of n elements. nil means the default
 	// shared dataset of unique random values.
 	Dataset func(n int) []int64
-	Runs    []Run
+	// Sizes are the dataset sizes of this comparison. nil means the standard sizes.
+	Sizes []int
+	Runs  []Run
 }
 
 // Run represents a single benchmark run with specific parameters and one result per Series.
@@ -452,4 +454,178 @@ func GenerateRandomDataset(count int, seed, maxValue int64) []int64 {
 		values[i] = rng.Int63n(maxValue)
 	}
 	return values
+}
+
+// ---------------------------------------------------------------------------
+// Mixed workload: Insert, Get and Delete interleaved 1:1:1 in a seeded random order
+// on a structure pre-populated with n keys. Each kind gets n/3 operations, so the
+// structure stays at about n elements and the total is n operations, comparable
+// with the single-operation graphs. The insert side follows case 1: bwarr blind
+// Insert vs btree ReplaceOrInsert.
+// ---------------------------------------------------------------------------
+
+// mixedOpKinds is the number of operation kinds in the mixed workload.
+const mixedOpKinds = 3
+
+// Dataset sizes of the mixed workload. They differ from the standard sizes on purpose.
+// bwarr deletes lazily, so its number of used slots grows by up to n/3 during a run. If
+// that number reaches the next power of two, bwarr allocates a whole new top segment,
+// which doubles its memory. Each size here sits a little above a power of two, so
+// n + n/3 stays below the next one and no new top segment is needed.
+const (
+	mixedSize150K = 150_000
+	mixedSize300K = 300_000
+	mixedSize600K = 600_000
+	mixedSize1M2  = 1_200_000
+	mixedSize2M4  = 2_400_000
+	mixedSize4M8  = 4_800_000
+)
+
+// MixedSizes returns the dataset sizes of the mixed workload.
+func MixedSizes() []int {
+	return []int{mixedSize150K, mixedSize300K, mixedSize600K, mixedSize1M2, mixedSize2M4, mixedSize4M8}
+}
+
+// GenerateMixedDataset returns n + n/3 random keys for the mixed workload. The first n
+// are identical to the shared random dataset (same seed, same sequence) and
+// pre-populate the structure; the last n/3 are the new keys inserted by the workload.
+func GenerateMixedDataset(n int) []int64 {
+	return GenerateRandomDataset(n+n/mixedOpKinds, Seed, math.MaxInt64)
+}
+
+type mixedOp uint8
+
+const (
+	mixedInsert mixedOp = iota
+	mixedGet
+	mixedDelete
+)
+
+// mixedWorkload holds the pre-computed operation order and key streams of one run.
+// Get and delete keys are a seeded random sample of the base keys, without repeats
+// and without overlap, so every Get hits a key that is never deleted. They must not
+// be a prefix of the base keys: the structures are populated in base order, and in
+// bwarr the keys inserted first all sit in the top segment, which it searches first.
+// Inserts are the extra keys after the base.
+type mixedWorkload struct {
+	base    []int64   // Keys the structure is pre-populated with
+	inserts []int64   // New keys, one per insert
+	gets    []int64   // Existing keys that are never deleted, one per get
+	deletes []int64   // Existing keys, one per delete
+	ops     []mixedOp // Operation order: exactly len(inserts) of each kind, seeded shuffle
+}
+
+// newMixedWorkload builds the workload for params. Both series are given the same
+// params and the shuffles are seeded, so they run the identical sequence.
+// Each kind gets n/3 operations, so the total is 3*(n/3): exactly n when n is
+// divisible by three (as every size in MixedSizes is), up to 2 fewer otherwise.
+func newMixedWorkload(b *testing.B, params Params) mixedWorkload {
+	b.Helper()
+	n := params.ElementsToApply
+	per := n / mixedOpKinds
+	if len(params.InitValues) < n+per {
+		b.Fatalf("mixed workload needs %d init values (n + n/%d), got %d", n+per, mixedOpKinds, len(params.InitValues))
+	}
+	d := params.InitValues
+
+	ops := make([]mixedOp, 0, per*mixedOpKinds)
+	for _, kind := range []mixedOp{mixedInsert, mixedGet, mixedDelete} {
+		for range per {
+			ops = append(ops, kind)
+		}
+	}
+	rng := rand.New(rand.NewSource(Seed)) //nolint:gosec // Reproducible operation order, not security
+	rng.Shuffle(len(ops), func(i, j int) { ops[i], ops[j] = ops[j], ops[i] })
+
+	// Sample the get and delete keys evenly from all base keys.
+	perm := rng.Perm(n)
+	deletes := make([]int64, per)
+	gets := make([]int64, per)
+	for i := range per {
+		deletes[i] = d[perm[i]]
+		gets[i] = d[perm[per+i]]
+	}
+
+	return mixedWorkload{
+		base:    d[:n],
+		deletes: deletes,
+		gets:    gets,
+		inserts: d[n : n+per],
+		ops:     ops,
+	}
+}
+
+// BenchBWArrMixed benchmarks the mixed workload on bwarr: Insert, Get, Delete.
+func BenchBWArrMixed(b *testing.B, params Params) {
+	b.Helper()
+	w := newMixedWorkload(b, params)
+
+	b.ReportAllocs()
+	b.ResetTimer()
+
+	for range b.N {
+		// Fresh pre-populated structure per iteration, outside the timer.
+		b.StopTimer()
+		bwa := newBWArrFromSlice(w.base)
+		runtime.GC()
+		b.StartTimer()
+
+		var ii, gi, di int
+		for _, op := range w.ops {
+			switch op {
+			case mixedInsert:
+				bwa.Insert(w.inserts[ii])
+				ii++
+			case mixedGet:
+				k := w.gets[gi]
+				r, ok := bwa.Get(k)
+				if !ok || r != k { // Use return values to avoid compiler optimizations
+					b.Fatalf("Expected to find %d, got %d (found: %v)", k, r, ok)
+				}
+				gi++
+			case mixedDelete:
+				bwa.Delete(w.deletes[di])
+				di++
+			}
+		}
+	}
+}
+
+// BenchBTreeMixed benchmarks the mixed workload on btree: ReplaceOrInsert, Get, Delete.
+func BenchBTreeMixed(b *testing.B, params Params) {
+	b.Helper()
+	w := newMixedWorkload(b, params)
+
+	b.ReportAllocs()
+	b.ResetTimer()
+
+	for range b.N {
+		// Fresh pre-populated structure per iteration, outside the timer.
+		b.StopTimer()
+		tree := btree.NewOrderedG[int64](BTreeDegree)
+		for _, v := range w.base {
+			tree.ReplaceOrInsert(v)
+		}
+		runtime.GC()
+		b.StartTimer()
+
+		var ii, gi, di int
+		for _, op := range w.ops {
+			switch op {
+			case mixedInsert:
+				tree.ReplaceOrInsert(w.inserts[ii])
+				ii++
+			case mixedGet:
+				k := w.gets[gi]
+				r, ok := tree.Get(k)
+				if !ok || r != k { // Use return values to avoid compiler optimizations
+					b.Fatalf("Expected to find %d, got %d (found: %v)", k, r, ok)
+				}
+				gi++
+			case mixedDelete:
+				tree.Delete(w.deletes[di])
+				di++
+			}
+		}
+	}
 }

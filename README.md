@@ -48,6 +48,7 @@ benchstat results/benchmarks.txt
 - **Get** - Look up values by key
 - **Iterate** - Traverse all values (ordered/unordered)
 - **Delete** - Remove all values
+- **Mixed workload** - Insert, Get and Delete interleaved 1:1:1 in random order on a structure of steady size N
 
 Feel free to add more operations!
 
@@ -64,7 +65,7 @@ make lint         - Run linter
 
 ## Configuration
 
-- **Dataset sizes**: 100K, 250K, 500K, 1M, 2M, 4M elements
+- **Dataset sizes**: 100K, 250K, 500K, 1M, 2M, 4M elements (mixed workload: 150K, 300K, 600K, 1.2M, 2.4M, 4.8M)
 - **BTree degree**: 32
 - **Repetitions per point**: 5 (`-count`), all series interleaved within each repetition
 - **Measured window per repetition**: 1s (`-test.benchtime`)

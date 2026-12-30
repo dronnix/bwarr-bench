@@ -1,7 +1,10 @@
 package benchmark
 
 import (
+	"flag"
 	"math"
+	"math/bits"
+	"slices"
 	"testing"
 	"time"
 )
@@ -198,5 +201,131 @@ func TestGenerateIncreasingDecreasingDataset(t *testing.T) {
 	}
 	if len(GenerateIncreasingDataset(0)) != 0 || len(GenerateDecreasingDataset(0)) != 0 {
 		t.Fatal("zero count must give an empty dataset")
+	}
+}
+
+func TestGenerateMixedDataset(t *testing.T) {
+	const n = 300
+	got := GenerateMixedDataset(n)
+	if len(got) != n+n/3 {
+		t.Fatalf("len = %d, want %d", len(got), n+n/3)
+	}
+	shared := GenerateRandomDataset(n, Seed, math.MaxInt64)
+	if !slices.Equal(got[:n], shared) {
+		t.Errorf("first %d values differ from the shared random dataset", n)
+	}
+}
+
+func TestNewMixedWorkload(t *testing.T) {
+	const n = 300
+	params := Params{ElementsToApply: n, InitValues: GenerateMixedDataset(n)}
+	b := &testing.B{}
+	w := newMixedWorkload(b, params)
+
+	if len(w.base) != n {
+		t.Errorf("base len = %d, want %d", len(w.base), n)
+	}
+	for name, s := range map[string][]int64{"inserts": w.inserts, "gets": w.gets, "deletes": w.deletes} {
+		if len(s) != n/3 {
+			t.Errorf("%s len = %d, want %d", name, len(s), n/3)
+		}
+	}
+	if len(w.ops) != n {
+		t.Fatalf("ops len = %d, want %d", len(w.ops), n)
+	}
+	counts := map[mixedOp]int{}
+	for _, op := range w.ops {
+		counts[op]++
+	}
+	for _, kind := range []mixedOp{mixedInsert, mixedGet, mixedDelete} {
+		if counts[kind] != n/3 {
+			t.Errorf("op kind %d count = %d, want %d", kind, counts[kind], n/3)
+		}
+	}
+	if slices.IsSorted(w.ops) {
+		t.Error("ops are not shuffled")
+	}
+
+	// Get and delete keys: all from the base, no repeats, no overlap between the two.
+	inBase := make(map[int64]bool, n)
+	for _, k := range w.base {
+		inBase[k] = true
+	}
+	seen := make(map[int64]bool, 2*n/3)
+	for name, s := range map[string][]int64{"gets": w.gets, "deletes": w.deletes} {
+		for _, k := range s {
+			if !inBase[k] {
+				t.Errorf("%s: key %d is not a base key", name, k)
+			}
+			if seen[k] {
+				t.Errorf("%s: key %d is used twice", name, k)
+			}
+			seen[k] = true
+		}
+	}
+
+	// They are sampled from all base keys, not taken from its start: the keys inserted
+	// first all sit in bwarr's top segment, which would favour bwarr.
+	fromLastThird := 0
+	lastThird := make(map[int64]bool, n/3)
+	for _, k := range w.base[n-n/3:] {
+		lastThird[k] = true
+	}
+	for k := range seen {
+		if lastThird[k] {
+			fromLastThird++
+		}
+	}
+	if fromLastThird < n/9 { // An even sample has about 2n/9 here; a prefix has 0
+		t.Errorf("only %d of %d get/delete keys come from the last third of the base", fromLastThird, len(seen))
+	}
+
+	again := newMixedWorkload(b, params)
+	if !slices.Equal(again.ops, w.ops) {
+		t.Error("two workloads from the same params differ in op order")
+	}
+	if !slices.Equal(again.gets, w.gets) || !slices.Equal(again.deletes, w.deletes) {
+		t.Error("two workloads from the same params differ in get or delete keys")
+	}
+}
+
+// TestMixedBenchesRun runs both mixed benchmark functions at a small size so that a
+// Get miss (b.Fatalf inside the timed loop) would surface as a test failure.
+//
+// One iteration is enough for that, so the benchmark time is set to "1x" for this test.
+// With the default of one second the test spends about ten seconds rebuilding the
+// structure and running a full GC before every iteration.
+func TestMixedBenchesRun(t *testing.T) {
+	const benchtime = "test.benchtime"
+	old := flag.Lookup(benchtime).Value.String()
+	err := flag.Set(benchtime, "1x")
+	if err != nil {
+		t.Fatalf("setting %s: %v", benchtime, err)
+	}
+	t.Cleanup(func() { _ = flag.Set(benchtime, old) }) // Restoring a value the flag itself printed
+
+	const n = 3000
+	params := Params{ElementsToApply: n, InitValues: GenerateMixedDataset(n)}
+	for name, f := range map[string]Func{"bwarr": BenchBWArrMixed, "btree": BenchBTreeMixed} {
+		r := testing.Benchmark(func(b *testing.B) { f(b, params) }) //nolint:thelper // Test-side runner
+		if r.N == 0 {
+			t.Errorf("%s: benchmark did not run (N = 0)", name)
+		}
+	}
+}
+
+// TestMixedSizes guards the reason the mixed workload has its own sizes: n live keys
+// plus n/3 inserted ones must stay below the next power of two, so bwarr does not have
+// to allocate a new top segment during the run.
+func TestMixedSizes(t *testing.T) {
+	for _, n := range MixedSizes() {
+		// A size divisible by three makes the workload exactly n operations.
+		if n%mixedOpKinds != 0 {
+			t.Errorf("size %d is not divisible by %d", n, mixedOpKinds)
+		}
+		next := 1 << bits.Len(uint(n))
+		if peak := n + n/mixedOpKinds; peak >= next {
+			t.Errorf("size %d: peak of %d used slots reaches the next power of two %d", n, peak, next)
+		}
 	}
 }
