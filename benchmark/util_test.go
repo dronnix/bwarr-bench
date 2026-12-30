@@ -245,9 +245,46 @@ func TestNewMixedWorkload(t *testing.T) {
 		t.Error("ops are not shuffled")
 	}
 
+	// Get and delete keys: all from the base, no repeats, no overlap between the two.
+	inBase := make(map[int64]bool, n)
+	for _, k := range w.base {
+		inBase[k] = true
+	}
+	seen := make(map[int64]bool, 2*n/3)
+	for name, s := range map[string][]int64{"gets": w.gets, "deletes": w.deletes} {
+		for _, k := range s {
+			if !inBase[k] {
+				t.Errorf("%s: key %d is not a base key", name, k)
+			}
+			if seen[k] {
+				t.Errorf("%s: key %d is used twice", name, k)
+			}
+			seen[k] = true
+		}
+	}
+
+	// They are sampled from all base keys, not taken from its start: the keys inserted
+	// first all sit in bwarr's top segment, which would favour bwarr.
+	fromLastThird := 0
+	lastThird := make(map[int64]bool, n/3)
+	for _, k := range w.base[n-n/3:] {
+		lastThird[k] = true
+	}
+	for k := range seen {
+		if lastThird[k] {
+			fromLastThird++
+		}
+	}
+	if fromLastThird < n/9 { // An even sample has about 2n/9 here; a prefix has 0
+		t.Errorf("only %d of %d get/delete keys come from the last third of the base", fromLastThird, len(seen))
+	}
+
 	again := newMixedWorkload(b, params)
 	if !slices.Equal(again.ops, w.ops) {
 		t.Error("two workloads from the same params differ in op order")
+	}
+	if !slices.Equal(again.gets, w.gets) || !slices.Equal(again.deletes, w.deletes) {
+		t.Error("two workloads from the same params differ in get or delete keys")
 	}
 }
 
@@ -264,11 +301,15 @@ func TestMixedBenchesRun(t *testing.T) {
 	}
 }
 
-// TestMixedSizes_StayBelowNextPowerOfTwo guards the reason the mixed workload has its own
-// sizes: n live keys plus n/3 inserted ones must stay below the next power of two, so
-// bwarr does not have to allocate a new top segment during the run.
-func TestMixedSizes_StayBelowNextPowerOfTwo(t *testing.T) {
+// TestMixedSizes guards the reason the mixed workload has its own sizes: n live keys
+// plus n/3 inserted ones must stay below the next power of two, so bwarr does not have
+// to allocate a new top segment during the run.
+func TestMixedSizes(t *testing.T) {
 	for _, n := range MixedSizes() {
+		// A size divisible by three makes the workload exactly n operations.
+		if n%mixedOpKinds != 0 {
+			t.Errorf("size %d is not divisible by %d", n, mixedOpKinds)
+		}
 		next := 1 << bits.Len(uint(n))
 		if peak := n + n/mixedOpKinds; peak >= next {
 			t.Errorf("size %d: peak of %d used slots reaches the next power of two %d", n, peak, next)

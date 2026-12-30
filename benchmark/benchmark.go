@@ -502,9 +502,11 @@ const (
 )
 
 // mixedWorkload holds the pre-computed operation order and key streams of one run.
-// The dataset is already in random order, so the streams are plain index ranges:
-// deletes take the first third of the base keys, gets the second third (never
-// deleted, so every Get hits), inserts the extra keys after the base.
+// Get and delete keys are a seeded random sample of the base keys, without repeats
+// and without overlap, so every Get hits a key that is never deleted. They must not
+// be a prefix of the base keys: the structures are populated in base order, and in
+// bwarr the keys inserted first all sit in the top segment, which it searches first.
+// Inserts are the extra keys after the base.
 type mixedWorkload struct {
 	base    []int64   // Keys the structure is pre-populated with
 	inserts []int64   // New keys, one per insert
@@ -514,7 +516,9 @@ type mixedWorkload struct {
 }
 
 // newMixedWorkload builds the workload for params. Both series are given the same
-// params and the shuffle is seeded, so they run the identical sequence.
+// params and the shuffles are seeded, so they run the identical sequence.
+// Each kind gets n/3 operations, so the total is 3*(n/3): exactly n when n is
+// divisible by three (as every size in MixedSizes is), up to 2 fewer otherwise.
 func newMixedWorkload(b *testing.B, params Params) mixedWorkload {
 	b.Helper()
 	n := params.ElementsToApply
@@ -533,10 +537,19 @@ func newMixedWorkload(b *testing.B, params Params) mixedWorkload {
 	rng := rand.New(rand.NewSource(Seed)) //nolint:gosec // Reproducible operation order, not security
 	rng.Shuffle(len(ops), func(i, j int) { ops[i], ops[j] = ops[j], ops[i] })
 
+	// Sample the get and delete keys evenly from all base keys.
+	perm := rng.Perm(n)
+	deletes := make([]int64, per)
+	gets := make([]int64, per)
+	for i := range per {
+		deletes[i] = d[perm[i]]
+		gets[i] = d[perm[per+i]]
+	}
+
 	return mixedWorkload{
 		base:    d[:n],
-		deletes: d[:per],
-		gets:    d[per : 2*per],
+		deletes: deletes,
+		gets:    gets,
 		inserts: d[n : n+per],
 		ops:     ops,
 	}
