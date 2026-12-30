@@ -460,3 +460,31 @@ func TestPrintComparisons(t *testing.T) {
 		t.Errorf("first line = %q, want it to start with the insert file name", lines[0])
 	}
 }
+
+func TestSizeLabel(t *testing.T) {
+	cases := []struct {
+		n    int
+		want string
+	}{
+		{100_000, "100K"},
+		{4_800_000, "4800K"},
+		{1000, "1K"},
+		{1500, "1500"}, // Must not collide with 1000
+		{999, "999"},
+	}
+	for _, c := range cases {
+		if got := sizeLabel(c.n); got != c.want {
+			t.Errorf("sizeLabel(%d) = %q, want %q", c.n, got, c.want)
+		}
+	}
+
+	// Every size in use keeps a distinct label.
+	seen := map[string]int{}
+	for _, n := range append(standardSizes(), benchmark.MixedSizes()...) {
+		label := sizeLabel(n)
+		if prev, ok := seen[label]; ok && prev != n {
+			t.Errorf("sizes %d and %d share the label %q", prev, n, label)
+		}
+		seen[label] = n
+	}
+}

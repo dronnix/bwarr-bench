@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -420,6 +421,17 @@ func belongsTo(line string, prefixes []string) bool {
 	return false
 }
 
+// sizeLabel names a dataset size in benchmark names. A whole number of thousands is
+// written as "<n>K" (100000 -> "100K"). Any other size is written as the exact count, so
+// two different sizes never get the same label and benchstat does not mix their results.
+func sizeLabel(n int) string {
+	const thousand = 1000
+	if n%thousand == 0 {
+		return fmt.Sprintf("%dK", n/thousand)
+	}
+	return strconv.Itoa(n)
+}
+
 // formatRawResults is the io.Writer-based core of writeRawResults, split out for testing.
 // keptLines are written verbatim after the header, before the new results.
 func formatRawResults(w io.Writer, keptLines []string, comparisons []benchmark.Comparison) error {
@@ -441,7 +453,7 @@ func formatRawResults(w io.Writer, keptLines []string, comparisons []benchmark.C
 		name := "Benchmark" + fileBase(comp)
 		for ri := range comp.Runs {
 			run := &comp.Runs[ri]
-			size := fmt.Sprintf("%dK", run.ElementsToApply/1000) //nolint:mnd // Sizes are always whole thousands
+			size := sizeLabel(run.ElementsToApply)
 			for si, ser := range comp.Series {
 				if si >= len(run.Results) {
 					break

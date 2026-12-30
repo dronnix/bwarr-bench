@@ -1,6 +1,7 @@
 package benchmark
 
 import (
+	"flag"
 	"math"
 	"math/bits"
 	"slices"
@@ -290,7 +291,19 @@ func TestNewMixedWorkload(t *testing.T) {
 
 // TestMixedBenchesRun runs both mixed benchmark functions at a small size so that a
 // Get miss (b.Fatalf inside the timed loop) would surface as a test failure.
+//
+// One iteration is enough for that, so the benchmark time is set to "1x" for this test.
+// With the default of one second the test spends about ten seconds rebuilding the
+// structure and running a full GC before every iteration.
 func TestMixedBenchesRun(t *testing.T) {
+	const benchtime = "test.benchtime"
+	old := flag.Lookup(benchtime).Value.String()
+	err := flag.Set(benchtime, "1x")
+	if err != nil {
+		t.Fatalf("setting %s: %v", benchtime, err)
+	}
+	t.Cleanup(func() { _ = flag.Set(benchtime, old) }) // Restoring a value the flag itself printed
+
 	const n = 3000
 	params := Params{ElementsToApply: n, InitValues: GenerateMixedDataset(n)}
 	for name, f := range map[string]Func{"bwarr": BenchBWArrMixed, "btree": BenchBTreeMixed} {
