@@ -167,9 +167,10 @@ they are equal at 300K and within 1% at 2.4M. btree is faster by 3% to 4% at 600
 balanced by its faster `Insert`, and its `Delete` is on par with btree.
 
 In held memory the two are equal: after the run both hold about 14.2 bytes per element
-(68 MB at 4.8M). For bwarr this is more than the 8.5 bytes per element it holds after a
-plain build in case 1, because here it is created with a capacity hint of N, which
-allocates every segment up to the top one before the run starts.
+(68 MB at 4.8M). For bwarr this is more than the 8.5 bytes per element it holds in
+case 1, because of the dataset sizes: the sizes here sit a little above a power of two,
+where bwarr holds the most per element, and the sizes of case 1 sit just below one,
+where it holds the least.
 
 During the run bwarr allocates nothing: all its segments already exist, and merges work
 in place. btree makes about N/200 small node allocations (24K at 4.8M) totalling 7.5 MB.
