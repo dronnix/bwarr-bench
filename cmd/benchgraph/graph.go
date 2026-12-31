@@ -28,6 +28,7 @@ const (
 	// Unit conversions
 	thousandDivisor = 1000.0
 	bytesToKB       = 1024.0
+	bytesToMB       = 1024.0 * 1024.0
 )
 
 // seriesStyle is the colour and point glyph of one line on a graph.
@@ -88,6 +89,17 @@ func bytesMetric() metric {
 		titleSuffix: " (Bytes)",
 		extract: func(r benchmark.Result) (float64, float64, float64) {
 			return float64(r.AllocBytesPerOp) / bytesToKB, 0, 0
+		},
+	}
+}
+
+// heldMetric plots the total memory held by the data structure after the operation, in megabytes.
+func heldMetric() metric {
+	return metric{
+		yLabel:      "Held Memory (MB)",
+		titleSuffix: " (Held Memory)",
+		extract: func(r benchmark.Result) (float64, float64, float64) {
+			return float64(r.HeldBytesPerOp) / bytesToMB, 0, 0
 		},
 	}
 }

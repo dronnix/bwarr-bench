@@ -289,13 +289,12 @@ func TestNewMixedWorkload(t *testing.T) {
 	}
 }
 
-// TestMixedBenchesRun runs both mixed benchmark functions at a small size so that a
-// Get miss (b.Fatalf inside the timed loop) would surface as a test failure.
-//
-// One iteration is enough for that, so the benchmark time is set to "1x" for this test.
-// With the default of one second the test spends about ten seconds rebuilding the
-// structure and running a full GC before every iteration.
-func TestMixedBenchesRun(t *testing.T) {
+// oneBenchIteration makes testing.Benchmark run a single iteration until the test ends,
+// by setting the benchmark time to "1x". With the default of one second a test that
+// only checks behaviour spends many seconds rebuilding the structure and running a
+// full GC before every iteration.
+func oneBenchIteration(t *testing.T) {
+	t.Helper()
 	const benchtime = "test.benchtime"
 	old := flag.Lookup(benchtime).Value.String()
 	err := flag.Set(benchtime, "1x")
@@ -303,6 +302,13 @@ func TestMixedBenchesRun(t *testing.T) {
 		t.Fatalf("setting %s: %v", benchtime, err)
 	}
 	t.Cleanup(func() { _ = flag.Set(benchtime, old) }) // Restoring a value the flag itself printed
+}
+
+// TestMixedBenchesRun runs both mixed benchmark functions at a small size so that a
+// Get miss (b.Fatalf inside the timed loop) would surface as a test failure.
+// One iteration is enough for that.
+func TestMixedBenchesRun(t *testing.T) {
+	oneBenchIteration(t)
 
 	const n = 3000
 	params := Params{ElementsToApply: n, InitValues: GenerateMixedDataset(n)}
@@ -311,6 +317,51 @@ func TestMixedBenchesRun(t *testing.T) {
 		if r.N == 0 {
 			t.Errorf("%s: benchmark did not run (N = 0)", name)
 		}
+	}
+}
+
+// TestBenchesReportHeldMemory checks that the insert and mixed benchmarks report how
+// much memory the structure holds, and that the value is plausible: at least the
+// payload itself (8 bytes per int64) and far below anything absurd.
+func TestBenchesReportHeldMemory(t *testing.T) {
+	oneBenchIteration(t)
+
+	const n = 30000
+	insert := Params{ElementsToApply: n, InitValues: GenerateRandomDataset(n, Seed, math.MaxInt64)}
+	mixed := Params{ElementsToApply: n, InitValues: GenerateMixedDataset(n)}
+	cases := []struct {
+		name   string
+		f      Func
+		params Params
+	}{
+		{"bwarr insert", BenchBWArrInsert, insert},
+		{"btree insert", BenchBTreeInsert, insert},
+		{"bwarr replace-or-insert", BenchBWArrReplaceOrInsert, insert},
+		{"bwarr mixed", BenchBWArrMixed, mixed},
+		{"btree mixed", BenchBTreeMixed, mixed},
+	}
+	for _, c := range cases {
+		r := testing.Benchmark(func(b *testing.B) { c.f(b, c.params) }) //nolint:thelper // Test-side runner
+		held, ok := r.Extra[HeldBytesMetric]
+		if !ok {
+			t.Errorf("%s: %s is not reported", c.name, HeldBytesMetric)
+			continue
+		}
+		if perElement := held / n; perElement < 8 || perElement > 64 {
+			t.Errorf("%s: holds %.1f bytes per element, want between 8 and 64", c.name, perElement)
+		}
+	}
+}
+
+func TestAggregate_HeldBytes(t *testing.T) {
+	sample := func(held float64) testing.BenchmarkResult {
+		return testing.BenchmarkResult{N: 1, T: time.Millisecond, Extra: map[string]float64{HeldBytesMetric: held}} //nolint:exhaustruct // Only the fields under test
+	}
+	if got := Aggregate([]testing.BenchmarkResult{sample(100), sample(300)}).HeldBytesPerOp; got != 200 {
+		t.Errorf("HeldBytesPerOp = %d, want the mean 200", got)
+	}
+	if got := Aggregate([]testing.BenchmarkResult{{N: 1, T: time.Millisecond}}).HeldBytesPerOp; got != 0 { //nolint:exhaustruct // No Extra on purpose
+		t.Errorf("HeldBytesPerOp without the metric = %d, want 0", got)
 	}
 }
 

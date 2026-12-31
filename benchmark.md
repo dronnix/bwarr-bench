@@ -9,6 +9,7 @@ Performance comparison between [BWArr](https://github.com/dronnix/bwarr) and [Go
 - Random values: Full int64 range (math.MaxInt64)
 - Repetitions: 5 per data point, bwarr and btree interleaved; graphs show the mean, error bars show min..max
 - GC: a full `runtime.GC()` runs in every setup window right before timing starts. GC cycles caused by the timed operation's own allocations are included in its time
+- Memory: "allocated bytes" counts every byte allocated during the timed operation, including bytes that were freed again. "Held memory" is the live heap the data structure occupies after the operation and a full GC: the memory your data really costs. It is measured for case 1 and for the mixed workload
 - Raw per-repetition results: [results/benchmarks.txt](results/benchmarks.txt) (Go benchmark format, readable by `benchstat`)
 
 ---
@@ -31,12 +32,21 @@ Use this case if you do not care about duplicates (for example, storing event ti
 - Time per operation (milliseconds)
 - Number of allocations per operation
 - Bytes allocated per operation
+- Memory held by the structure after all inserts (MB)
+
+After the build bwarr holds 8.5 bytes per element (10.7 at 100K) and btree holds 13.2.
+bwarr holds almost exactly what it allocated, because it never frees a segment. btree
+allocates 19 bytes per element but keeps 13.2: the rest was allocated and freed again
+during the build. The bwarr figure depends on N: it is between about 8 and 16 bytes per
+element, lowest just below a power of two (as with these sizes) and highest at an exact
+power of two.
 
 **Setup:** Fresh empty data structure created for each iteration; a full GC runs before the timer restarts, so garbage from the previous iteration is not collected inside the timed section
 
 ![Time Performance](images/insert_unique_values.png)
 ![Allocations per Operation](images/insert_unique_values_allocs.png)
 ![Allocated Bytes per Operation (KB)](images/insert_unique_values_bytes.png)
+![Held Memory (MB)](images/insert_unique_values_held.png)
 
 ---
 
@@ -151,27 +161,31 @@ The insert side follows case 1: bwarr uses its blind `Insert` (no duplicate chec
 btree uses `ReplaceOrInsert`, its only insert. The inserted keys are new, so both do
 the same useful work.
 
-In time the two libraries are close. bwarr is 5% faster at 150K (15.9 vs 16.7 ms) and
-they are equal at 300K. From 600K up btree is faster: by 3% to 5% up to 2.4M (184 vs
-179 ms at 1.2M) and by 10% at 4.8M (1241 vs 1128 ms). bwarr's slower `Get` is mostly
+In time the two libraries are close. bwarr is 4% faster at 150K (15.9 vs 16.5 ms), and
+they are equal at 300K and within 1% at 2.4M. btree is faster by 3% to 4% at 600K and
+1.2M (185 vs 179 ms at 1.2M) and by 10% at 4.8M (1264 vs 1143 ms). bwarr's slower `Get` is mostly
 balanced by its faster `Insert`, and its `Delete` is on par with btree.
 
-Memory behaviour differs a lot. During the run bwarr allocates nothing: all its
-segments already exist, and merges work in place. btree makes about N/200 small node
-allocations (24K at 4.8M) totalling 7.5 MB.
+In held memory the two are equal: after the run both hold about 14.2 bytes per element
+(68 MB at 4.8M). For bwarr this is more than the 8.5 bytes per element it holds in
+case 1, because of the dataset sizes: the sizes here sit a little above a power of two,
+where bwarr holds the most per element, and the sizes of case 1 sit just below one,
+where it holds the least.
+
+During the run bwarr allocates nothing: all its segments already exist, and merges work
+in place. btree makes about N/200 small node allocations (24K at 4.8M) totalling 7.5 MB.
 
 The bwarr figures depend on N. bwarr deletes lazily: a deleted element keeps its slot
 until half of its segment is deleted, so the number of used slots grows by up to N/3
 during the run even though the number of live elements stays near N. If that number
-reaches the next power of two, bwarr allocates one new top segment of that size. For
-example, at N = 4,000,000 that segment takes 34 MB: 2^22 slots of 8 bytes plus the bit
-set that marks deleted slots. Each size in this benchmark sits a little above a power of
-two, so N + N/3 stays below the next one and no new top segment is needed. Note also
-that these numbers are memory allocated during the timed run, not the total memory held
-by the structure.
+reaches the next power of two, bwarr allocates one new top segment of that size, which
+doubles the memory it holds. For example, at N = 4,000,000 that segment alone takes
+34 MB (2^22 slots of 8 bytes plus the bit set that marks deleted slots), and bwarr then
+holds 17 bytes per element. Each size in this benchmark sits a little above a power of
+two, so N + N/3 stays below the next one and no new top segment is needed.
 
-**What's measured:** time, allocations and bytes per operation (as in case 1), where one
-operation is the whole sequence of N mixed operations
+**What's measured:** time, allocations, allocated bytes and held memory (as in case 1),
+where one operation is the whole sequence of N mixed operations
 
 **Setup:** fresh data structure pre-populated with N keys for each iteration, then a full
 GC, then timing starts
@@ -179,6 +193,7 @@ GC, then timing starts
 ![Time Performance](images/mixed_insert_get_delete.png)
 ![Allocations per Operation](images/mixed_insert_get_delete_allocs.png)
 ![Allocated Bytes per Operation (KB)](images/mixed_insert_get_delete_bytes.png)
+![Held Memory (MB)](images/mixed_insert_get_delete_held.png)
 
 ---
 
