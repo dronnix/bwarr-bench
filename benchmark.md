@@ -161,10 +161,9 @@ The insert side follows case 1: bwarr uses its blind `Insert` (no duplicate chec
 btree uses `ReplaceOrInsert`, its only insert. The inserted keys are new, so both do
 the same useful work.
 
-In time the two libraries are close. bwarr is 4% faster at 150K (15.9 vs 16.5 ms), and
-they are equal at 300K and within 1% at 2.4M. btree is faster by 3% to 4% at 600K and
-1.2M (185 vs 179 ms at 1.2M) and by 10% at 4.8M (1264 vs 1143 ms). bwarr's slower `Get` is mostly
-balanced by its faster `Insert`, and its `Delete` is on par with btree.
+In time bwarr is faster at every size, and its lead grows with N: 14% at 150K (14.3 vs
+16.6 ms), 19% at 1.2M (146 vs 179 ms) and 29% at 4.8M (829 vs 1166 ms). bwarr's `Get`
+is slower than btree's, but its faster `Insert` and `Delete` outweigh that.
 
 In held memory the two are equal: after the run both hold about 14.2 bytes per element
 (68 MB at 4.8M). For bwarr this is more than the 8.5 bytes per element it holds in

@@ -2,543 +2,543 @@ goos: darwin
 goarch: arm64
 goversion: go1.27.5
 btree-degree: 32
-Benchmarkget_all_values_by_key/bwarr/100K-18	      87	  12497728 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/100K-18	      94	  12373470 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  12010007 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  11698848 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  11536412 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/100K-18	     132	   9028101 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/100K-18	     139	   8535732 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/100K-18	     140	   8672500 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/100K-18	     139	   8635695 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/100K-18	     140	   8554629 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/250K-18	      26	  43511809 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/250K-18	      26	  44059577 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/250K-18	      27	  43553259 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/250K-18	      26	  43316878 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/250K-18	      26	  43542046 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/250K-18	      44	  26041362 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/250K-18	      44	  26080461 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/250K-18	      44	  26378318 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/250K-18	      44	  26071692 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/250K-18	      44	  26664738 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/500K-18	      10	 110842704 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/500K-18	      10	 104035571 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/500K-18	      10	 108789875 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/500K-18	      10	 105660608 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/500K-18	      10	 107346029 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/500K-18	      19	  58364610 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/500K-18	      20	  58052321 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/500K-18	      20	  58257400 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/500K-18	      19	  58444287 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/500K-18	      19	  58506908 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/1000K-18	       5	 249113808 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/1000K-18	       5	 247458700 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/1000K-18	       5	 244128417 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/1000K-18	       5	 249271933 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/1000K-18	       5	 247160167 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/1000K-18	       8	 132422412 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/1000K-18	       8	 134665656 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/1000K-18	       8	 132194750 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/1000K-18	       8	 133345958 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/1000K-18	       8	 132364083 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/2000K-18	       2	 558069083 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/2000K-18	       2	 548613542 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/2000K-18	       2	 548577916 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/2000K-18	       2	 549786208 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/2000K-18	       2	 547523708 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/2000K-18	       3	 338959819 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/2000K-18	       3	 338013264 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/2000K-18	       3	 334246222 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/2000K-18	       4	 332434531 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/2000K-18	       3	 335374083 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/4000K-18	       1	1410214000 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/4000K-18	       1	1428001917 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/4000K-18	       1	1421172625 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/4000K-18	       1	1433599959 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/bwarr/4000K-18	       1	1402705375 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/4000K-18	       2	 880838020 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/4000K-18	       2	 909883625 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/4000K-18	       2	 906541334 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/4000K-18	       2	 885857583 ns/op	       0 B/op	       0 allocs/op
-Benchmarkget_all_values_by_key/btree/4000K-18	       2	 886920958 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1347	    889807 ns/op	    1424 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1350	    889878 ns/op	    1424 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1346	    900403 ns/op	    1424 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1339	    898894 ns/op	    1424 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1340	    899733 ns/op	    1424 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/100K-18	    7952	    155270 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/100K-18	    7885	    154373 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/100K-18	    7869	    152710 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/100K-18	    7917	    152422 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/100K-18	    7719	    153446 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     360	   3315394 ns/op	    1552 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     361	   3315143 ns/op	    1552 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     360	   3323566 ns/op	    1552 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     360	   3349650 ns/op	    1552 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     356	   3348108 ns/op	    1552 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/250K-18	    3110	    389078 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/250K-18	    3117	    382073 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/250K-18	    3154	    384430 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/250K-18	    2970	    391332 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/250K-18	    3058	    397526 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     180	   6665281 ns/op	    1568 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     180	   6630142 ns/op	    1568 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     177	   6615714 ns/op	    1568 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     180	   6667216 ns/op	    1568 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     180	   6627763 ns/op	    1568 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/500K-18	    1471	    790457 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/500K-18	    1446	    786907 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/500K-18	    1502	    790699 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/500K-18	    1521	    789521 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/500K-18	    1508	    787536 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      91	  13258516 ns/op	    1696 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      92	  13193196 ns/op	    1696 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      91	  13190543 ns/op	    1696 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      91	  13200034 ns/op	    1696 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      90	  13193469 ns/op	    1696 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/1000K-18	     688	   1712541 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/1000K-18	     699	   1716187 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/1000K-18	     697	   1724505 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/1000K-18	     704	   1707768 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/1000K-18	     688	   1710337 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      44	  26548777 ns/op	    1712 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      45	  26612890 ns/op	    1712 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      44	  26637604 ns/op	    1712 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      44	  26425981 ns/op	    1712 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      44	  26579656 ns/op	    1712 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/2000K-18	     256	   4684467 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/2000K-18	     254	   5361599 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/2000K-18	     252	   5021919 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/2000K-18	     236	   4982120 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/2000K-18	     256	   4627033 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      22	  52996989 ns/op	    1968 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      21	  53552560 ns/op	    1968 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      21	  53117528 ns/op	    1968 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      21	  52977073 ns/op	    1968 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      21	  53816175 ns/op	    1968 B/op	       2 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/4000K-18	      91	  11056086 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/4000K-18	      96	  11189860 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/4000K-18	      90	  11136762 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/4000K-18	     108	  11206459 ns/op	       0 B/op	       0 allocs/op
-Benchmarkordered_iteration_over_all_values/btree/4000K-18	      92	  11118093 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12913	     92732 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12668	     94278 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12822	     92705 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   13122	     93281 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12638	     92914 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    7954	    152559 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    7652	    151464 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    8059	    150297 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    7820	    149924 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    8100	    151241 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5173	    229974 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    4897	    235058 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5247	    240949 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5013	    234170 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5164	    235136 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    3097	    387589 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    3022	    390502 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    2949	    393488 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    3040	    390468 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    3109	    388378 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2488	    483154 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2448	    478216 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2475	    471405 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2493	    471301 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2516	    464152 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1538	    787350 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1509	    787805 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1516	    783558 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1509	    795363 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1518	    783999 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1292	    941648 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1255	    946301 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1232	    954567 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1292	    956420 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1232	    960099 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     709	   1779441 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     699	   1729479 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     682	   1753297 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     691	   1754826 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     697	   1721163 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     625	   1912179 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     631	   1861697 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     639	   1924328 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     632	   1909426 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     613	   1950385 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     258	   4611953 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     258	   4601287 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     253	   4728487 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     258	   5108018 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     244	   4704444 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     312	   3848120 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     315	   3817944 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     304	   3858379 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     314	   3845973 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     315	   3896800 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	      90	  11201818 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	      90	  11438689 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	      91	  11148061 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	     105	  11215291 ns/op	       0 B/op	       0 allocs/op
-Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	     106	  11184468 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/100K-18	     126	   9501398 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/100K-18	     124	   9509852 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/100K-18	     126	   9490594 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/100K-18	     124	   9563292 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/100K-18	     124	   9522916 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/btree/100K-18	     120	   9962830 ns/op	   24064 B/op	      47 allocs/op
-Benchmarkdelete_all_values/btree/100K-18	     120	   9913481 ns/op	   24064 B/op	      47 allocs/op
-Benchmarkdelete_all_values/btree/100K-18	     121	   9910497 ns/op	   24064 B/op	      47 allocs/op
-Benchmarkdelete_all_values/btree/100K-18	     121	   9872591 ns/op	   24064 B/op	      47 allocs/op
-Benchmarkdelete_all_values/btree/100K-18	     121	   9865570 ns/op	   24064 B/op	      47 allocs/op
-Benchmarkdelete_all_values/bwarr/250K-18	      44	  26266723 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/250K-18	      44	  26262152 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/250K-18	      44	  26327256 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/250K-18	      44	  26388467 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/250K-18	      44	  26389598 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/btree/250K-18	      42	  28125987 ns/op	   59904 B/op	     117 allocs/op
-Benchmarkdelete_all_values/btree/250K-18	      42	  28133974 ns/op	   59904 B/op	     117 allocs/op
-Benchmarkdelete_all_values/btree/250K-18	      42	  27999394 ns/op	   59904 B/op	     117 allocs/op
-Benchmarkdelete_all_values/btree/250K-18	      42	  27984270 ns/op	   59904 B/op	     117 allocs/op
-Benchmarkdelete_all_values/btree/250K-18	      42	  27994073 ns/op	   59904 B/op	     117 allocs/op
-Benchmarkdelete_all_values/bwarr/500K-18	      19	  60254939 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/500K-18	      19	  60503805 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/500K-18	      19	  59967085 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/500K-18	      19	  60103298 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/500K-18	      19	  60089654 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/btree/500K-18	      19	  61709897 ns/op	  108544 B/op	     212 allocs/op
-Benchmarkdelete_all_values/btree/500K-18	      19	  61692478 ns/op	  108544 B/op	     212 allocs/op
-Benchmarkdelete_all_values/btree/500K-18	      19	  61647072 ns/op	  108544 B/op	     212 allocs/op
-Benchmarkdelete_all_values/btree/500K-18	      19	  61883075 ns/op	  108544 B/op	     212 allocs/op
-Benchmarkdelete_all_values/btree/500K-18	      19	  61774138 ns/op	  108544 B/op	     212 allocs/op
-Benchmarkdelete_all_values/bwarr/1000K-18	       8	 138237125 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/1000K-18	       8	 138065552 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/1000K-18	       8	 137967011 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/1000K-18	       8	 137291344 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/1000K-18	       8	 138629938 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/btree/1000K-18	       8	 135992792 ns/op	  211968 B/op	     414 allocs/op
-Benchmarkdelete_all_values/btree/1000K-18	       8	 136441015 ns/op	  211968 B/op	     414 allocs/op
-Benchmarkdelete_all_values/btree/1000K-18	       8	 135879750 ns/op	  211968 B/op	     414 allocs/op
-Benchmarkdelete_all_values/btree/1000K-18	       8	 135729010 ns/op	  211968 B/op	     414 allocs/op
-Benchmarkdelete_all_values/btree/1000K-18	       8	 136199391 ns/op	  211968 B/op	     414 allocs/op
-Benchmarkdelete_all_values/bwarr/2000K-18	       4	 321777136 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/2000K-18	       4	 319032885 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/2000K-18	       4	 319912500 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/2000K-18	       4	 323207219 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/2000K-18	       3	 340020389 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/btree/2000K-18	       4	 312194136 ns/op	  449024 B/op	     877 allocs/op
-Benchmarkdelete_all_values/btree/2000K-18	       4	 311470688 ns/op	  449024 B/op	     877 allocs/op
-Benchmarkdelete_all_values/btree/2000K-18	       4	 322441614 ns/op	  449024 B/op	     877 allocs/op
-Benchmarkdelete_all_values/btree/2000K-18	       3	 368765486 ns/op	  449024 B/op	     877 allocs/op
-Benchmarkdelete_all_values/btree/2000K-18	       4	 332417021 ns/op	  449024 B/op	     877 allocs/op
-Benchmarkdelete_all_values/bwarr/4000K-18	       2	 721730438 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/4000K-18	       2	 747144813 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/4000K-18	       2	 719749854 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/4000K-18	       2	 725405584 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/bwarr/4000K-18	       2	 720829562 ns/op	       0 B/op	       0 allocs/op
-Benchmarkdelete_all_values/btree/4000K-18	       2	 769440230 ns/op	  933376 B/op	    1823 allocs/op
-Benchmarkdelete_all_values/btree/4000K-18	       2	 774136708 ns/op	  933376 B/op	    1823 allocs/op
-Benchmarkdelete_all_values/btree/4000K-18	       2	 819422124 ns/op	  933376 B/op	    1823 allocs/op
-Benchmarkdelete_all_values/btree/4000K-18	       2	 780119875 ns/op	  933376 B/op	    1823 allocs/op
-Benchmarkdelete_all_values/btree/4000K-18	       2	 759635708 ns/op	  933376 B/op	    1823 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      30	  38787840 ns/op	   1068290 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      30	  38801718 ns/op	   1068535 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      30	  38867749 ns/op	   1068532 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      30	  38772492 ns/op	   1068532 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      30	  38658260 ns/op	   1068532 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     132	   9062037 ns/op	   1321218 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     132	   9061010 ns/op	   1321220 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     130	   9058690 ns/op	   1321225 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     130	   9014615 ns/op	   1321223 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     132	   9000475 ns/op	   1321224 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	       9	 116593116 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	       9	 116627454 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	       9	 116600416 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	       9	 116434903 ns/op	   2134620 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	       9	 116719708 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26110192 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26082284 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26134313 ns/op	   3301251 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      45	  26413592 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26316007 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 267869698 ns/op	   4265188 held-B/op	 4267348 B/op	     119 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 268062062 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 268081302 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 268660084 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 268581792 ns/op	   4265212 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      19	  57779448 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      20	  57760506 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      20	  57736823 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      20	  57731069 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      20	  57728292 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 624998188 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 626789896 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 626500416 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 629063542 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 626128520 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127622120 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127260719 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127019979 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127077448 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127050562 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1435299209 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1433360291 ns/op	  17048240 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1435182541 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1435409250 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1440350208 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 291174312 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 293542875 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 290703282 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 291629218 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 290401719 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	3432155417 ns/op	  34091920 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	3437460875 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	3425820583 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	3423423125 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	3426576792 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 697783875 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 699884438 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 697993125 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 698552687 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 693936833 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1113	   1051668 ns/op	   1068536 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1167	   1013038 ns/op	   1068524 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1177	   1023909 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1202	   1017941 ns/op	   1068528 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1170	   1022661 ns/op	   1068524 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     408	   2872742 ns/op	   1908722 held-B/op	 2760336 B/op	    9901 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     422	   2845020 ns/op	   1908724 held-B/op	 2760336 B/op	    9901 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     410	   2894508 ns/op	   1908705 held-B/op	 2760336 B/op	    9901 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     420	   2860433 ns/op	   1908706 held-B/op	 2760336 B/op	    9901 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     421	   2900629 ns/op	   1908724 held-B/op	 2760336 B/op	    9901 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/250K-18	     510	   2354446 ns/op	   2134613 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/250K-18	     508	   2349693 ns/op	   2134613 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/250K-18	     512	   2336578 ns/op	   2134614 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/250K-18	     507	   2361126 ns/op	   2134600 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/250K-18	     507	   2361067 ns/op	   2134614 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     150	   8082236 ns/op	   4773319 held-B/op	 6902704 B/op	   24722 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     151	   7849556 ns/op	   4773270 held-B/op	 6902704 B/op	   24722 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     148	   7803417 ns/op	   4773320 held-B/op	 6902704 B/op	   24722 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     154	   7759093 ns/op	   4773317 held-B/op	 6902704 B/op	   24722 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     154	   7757228 ns/op	   4773320 held-B/op	 6902704 B/op	   24722 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/500K-18	     248	   4813677 ns/op	   4265192 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/500K-18	     248	   4810723 ns/op	   4265193 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/500K-18	     248	   4823850 ns/op	   4265190 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/500K-18	     248	   4810865 ns/op	   4265190 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/500K-18	     247	   4841732 ns/op	   4265193 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      72	  16544587 ns/op	   9547650 held-B/op	13806064 B/op	   49422 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      69	  16613783 ns/op	   9547650 held-B/op	13806064 B/op	   49422 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      69	  16644746 ns/op	   9547648 held-B/op	13806064 B/op	   49422 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      73	  16404032 ns/op	   9547551 held-B/op	13806064 B/op	   49422 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      74	  16281746 ns/op	   9547648 held-B/op	13806064 B/op	   49422 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     120	   9865936 ns/op	   8526231 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     121	   9868900 ns/op	   8526230 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     120	   9920777 ns/op	   8526230 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     121	   9932389 ns/op	   8526168 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     120	   9908243 ns/op	   8526229 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      36	  33906728 ns/op	  19094969 held-B/op	27611376 B/op	   98814 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      33	  34958716 ns/op	  19095168 held-B/op	27611376 B/op	   98814 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      32	  35763647 ns/op	  19095168 held-B/op	27611376 B/op	   98814 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      32	  35176719 ns/op	  19095168 held-B/op	27611376 B/op	   98814 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      31	  36517164 ns/op	  19095168 held-B/op	27611376 B/op	   98814 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      57	  19869357 ns/op	  17048144 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      61	  19782491 ns/op	  17048130 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      58	  19818296 ns/op	  17048136 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      58	  19663998 ns/op	  17048138 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      61	  19815850 ns/op	  17048130 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      14	  76148503 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      15	  74754514 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      15	  74035497 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      15	  73784264 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      15	  74455778 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      28	  40106531 ns/op	  34091816 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      28	  40117167 ns/op	  34091812 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      28	  40025109 ns/op	  34091812 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      28	  39919944 ns/op	  34091812 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      28	  40035208 ns/op	  34091812 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       7	 162880756 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       7	 161618315 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       7	 161392685 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       7	 162074012 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
-Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       7	 160806655 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1077	   1116271 ns/op	   1068536 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1100	   1100166 ns/op	   1068515 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1096	   1118279 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1090	   1107526 ns/op	   1068534 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1080	   1106721 ns/op	   1068519 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     316	   3740086 ns/op	   1059314 held-B/op	 1061520 B/op	    6583 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     312	   3809277 ns/op	   1059315 held-B/op	 1061520 B/op	    6583 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     320	   3745312 ns/op	   1059292 held-B/op	 1061520 B/op	    6583 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     318	   3739165 ns/op	   1059314 held-B/op	 1061520 B/op	    6583 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     318	   3765161 ns/op	   1059314 held-B/op	 1061520 B/op	    6583 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     454	   2619056 ns/op	   2134598 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     454	   2628770 ns/op	   2134598 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     457	   2647897 ns/op	   2134614 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     458	   2634288 ns/op	   2134613 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     456	   2626562 ns/op	   2134600 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	      97	  10885076 ns/op	   2646215 held-B/op	 2648496 B/op	   16413 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  10675742 ns/op	   2646215 held-B/op	 2648496 B/op	   16413 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  11178560 ns/op	   2646214 held-B/op	 2648496 B/op	   16413 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  10903671 ns/op	   2646214 held-B/op	 2648496 B/op	   16413 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  10700296 ns/op	   2646212 held-B/op	 2648496 B/op	   16413 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     224	   5359130 ns/op	   4265193 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     224	   5352519 ns/op	   4265158 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     223	   5345516 ns/op	   4265158 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     223	   5366079 ns/op	   4265189 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     223	   5357604 ns/op	   4265192 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      54	  22532805 ns/op	   5291650 held-B/op	 5294064 B/op	   32797 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      52	  22132855 ns/op	   5291652 held-B/op	 5294064 B/op	   32797 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      49	  22335888 ns/op	   5291653 held-B/op	 5294064 B/op	   32797 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      49	  22469406 ns/op	   5291653 held-B/op	 5294064 B/op	   32797 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      50	  22676420 ns/op	   5291650 held-B/op	 5294064 B/op	   32797 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10962217 ns/op	   8526231 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10904112 ns/op	   8526232 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10938702 ns/op	   8526227 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10935687 ns/op	   8526155 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10905259 ns/op	   8526228 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      25	  47154530 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      25	  46138922 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      25	  46197377 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      26	  45828624 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      25	  46189703 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      54	  21876192 ns/op	  17048130 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      52	  21978038 ns/op	  17048134 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      52	  21936038 ns/op	  17048134 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      54	  21930776 ns/op	  17048138 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      51	  21976094 ns/op	  17048137 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      12	  93389924 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      12	  94937628 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      12	  94291423 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      12	  95623938 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      12	  95265750 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  44419992 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      25	  44191610 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  44273691 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  44191923 ns/op	  34091821 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  44322077 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       5	 201197900 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       5	 203995117 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       5	 203201367 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       5	 208091575 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
-Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 198904222 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/150K-18	      72	  15940105 ns/op	   2133979 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/150K-18	      74	  15871539 ns/op	   2133980 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/150K-18	      74	  15869736 ns/op	   2133988 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/150K-18	      73	  15872336 ns/op	   2133884 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/150K-18	      74	  15889554 ns/op	   2133985 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      70	  16510091 ns/op	   2153709 held-B/op	  243456 B/op	     737 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      70	  16461980 ns/op	   2153701 held-B/op	  243456 B/op	     737 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      72	  16528466 ns/op	   2153701 held-B/op	  243456 B/op	     737 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      72	  16518798 ns/op	   2153705 held-B/op	  243456 B/op	     737 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      67	  16461560 ns/op	   2153713 held-B/op	  243456 B/op	     737 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/300K-18	      31	  36375449 ns/op	   4264548 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/300K-18	      32	  36118074 ns/op	   4264554 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/300K-18	      32	  36247426 ns/op	   4264565 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/300K-18	      31	  36415511 ns/op	   4264324 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/300K-18	      32	  36154609 ns/op	   4264544 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36383401 ns/op	   4283840 held-B/op	  485568 B/op	    1521 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36350633 ns/op	   4283840 held-B/op	  485568 B/op	    1521 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36488762 ns/op	   4283844 held-B/op	  485568 B/op	    1521 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36349004 ns/op	   4283840 held-B/op	  485568 B/op	    1521 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36377047 ns/op	   4283847 held-B/op	  485568 B/op	    1521 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/600K-18	      13	  82715237 ns/op	   8525729 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/600K-18	      13	  82312259 ns/op	   8525738 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/600K-18	      13	  82469814 ns/op	   8525746 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/600K-18	      13	  83150763 ns/op	   8525721 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/600K-18	      14	  82065637 ns/op	   8525728 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79639613 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79694119 ns/op	   8554248 held-B/op	  969920 B/op	    3027 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79586702 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79657750 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79997881 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       6	 185610500 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       6	 185581118 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       6	 185660049 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       6	 185311666 ns/op	  17047635 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       6	 185103729 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 178454834 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 178982847 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 178567216 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 178465236 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 179552618 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       3	 443637208 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       3	 439017236 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       3	 441013375 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       3	 435727444 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       3	 437940014 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 446976986 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 445501722 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 444244972 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 444417653 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 445948889 ns/op	  34105893 held-B/op	 3766848 B/op	   11787 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       1	1251564958 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       1	1248196249 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       1	1258455292 ns/op	  68178720 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       1	1280488624 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       1	1280503126 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1144341459 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1145867250 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1138604542 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1141225376 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
-Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1146560041 ns/op	  68179568 held-B/op	 7549696 B/op	   23546 allocs/op
-Benchmarkinsert_unique_values/bwarr/100K-18	     188	   6238673 ns/op	   1068530 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_unique_values/bwarr/100K-18	     190	   6280284 ns/op	   1068528 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_unique_values/bwarr/100K-18	     188	   6404337 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_unique_values/bwarr/100K-18	     189	   6275500 ns/op	   1068530 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_unique_values/bwarr/100K-18	     190	   6248170 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     132	   8994430 ns/op	   1321218 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     132	   8984349 ns/op	   1321216 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     132	   9068527 ns/op	   1321220 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     132	   9075783 ns/op	   1321218 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     132	   9067388 ns/op	   1321224 held-B/op	 1896592 B/op	    6898 allocs/op
-Benchmarkinsert_unique_values/bwarr/250K-18	      72	  16359436 ns/op	   2134611 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_unique_values/bwarr/250K-18	      72	  16352856 ns/op	   2134611 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_unique_values/bwarr/250K-18	      73	  16423489 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_unique_values/bwarr/250K-18	      72	  16370192 ns/op	   2134617 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_unique_values/bwarr/250K-18	      72	  16375491 ns/op	   2134619 held-B/op	 2136720 B/op	     112 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26160424 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26134967 ns/op	   3301251 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26041662 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26089850 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      45	  26267386 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
-Benchmarkinsert_unique_values/bwarr/500K-18	      33	  34601091 ns/op	   4264977 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_unique_values/bwarr/500K-18	      33	  34610131 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_unique_values/bwarr/500K-18	      33	  34517957 ns/op	   4265187 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_unique_values/bwarr/500K-18	      33	  34718882 ns/op	   4265191 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_unique_values/bwarr/500K-18	      33	  34750305 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      19	  57850619 ns/op	   6615864 held-B/op	 9495025 B/op	   34468 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      19	  58213643 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      19	  58237579 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      19	  58131029 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      19	  57885472 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
-Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73321039 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73321711 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  72901797 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73320261 ns/op	   8526231 held-B/op	 8528432 B/op	     127 allocs/op
-Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73558142 ns/op	   8526233 held-B/op	 8528433 B/op	     127 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127546552 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127858078 ns/op	  13200665 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127629011 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127647787 ns/op	  13200665 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127868906 ns/op	  13200014 held-B/op	18941168 B/op	   68759 allocs/op
-Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 155709934 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 153864214 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154411441 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154274833 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154265042 ns/op	  17048144 held-B/op	17050384 B/op	     135 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 291913177 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 291015521 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 291377990 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 290918396 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 290848980 ns/op	  26414898 held-B/op	37895280 B/op	  137573 allocs/op
-Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 323095250 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 324104750 ns/op	  34091836 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 324205240 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 324130823 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 323394312 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 696127020 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 692866584 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 693151980 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 695871542 ns/op	  52842496 held-B/op	75803504 B/op	  275218 allocs/op
-Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 693109916 ns/op	  52842488 held-B/op	75803496 B/op	  275217 allocs/op
+Benchmarkinsert_unique_values/bwarr/100K-18	     188	   6274259 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_unique_values/bwarr/100K-18	     187	   6414566 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_unique_values/bwarr/100K-18	     187	   6404712 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_unique_values/bwarr/100K-18	     187	   6370833 ns/op	   1068530 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_unique_values/bwarr/100K-18	     187	   6372663 ns/op	   1068530 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     129	   9337397 ns/op	   1321217 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     128	   9203717 ns/op	   1321217 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     129	   9187223 ns/op	   1321218 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     129	   9193666 ns/op	   1321218 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/100K-18	     129	   9651083 ns/op	   1321220 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkinsert_unique_values/bwarr/250K-18	      66	  17551239 ns/op	   2134611 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_unique_values/bwarr/250K-18	      70	  16645224 ns/op	   2134613 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_unique_values/bwarr/250K-18	      72	  16572813 ns/op	   2134611 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_unique_values/bwarr/250K-18	      70	  16656549 ns/op	   2134616 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_unique_values/bwarr/250K-18	      70	  16609820 ns/op	   2134509 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      43	  26494410 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      43	  26425042 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26553338 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26411869 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/250K-18	      44	  26620556 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkinsert_unique_values/bwarr/500K-18	      33	  35044125 ns/op	   4265191 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_unique_values/bwarr/500K-18	      33	  35048727 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_unique_values/bwarr/500K-18	      33	  35067768 ns/op	   4265198 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_unique_values/bwarr/500K-18	      33	  35050249 ns/op	   4265215 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_unique_values/bwarr/500K-18	      33	  35053557 ns/op	   4265187 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      20	  57823842 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      20	  57850108 ns/op	   6615568 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      20	  57769013 ns/op	   6615307 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      20	  57742910 ns/op	   6615302 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/500K-18	      20	  58131888 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73800408 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73396705 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73340828 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73529358 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_unique_values/bwarr/1000K-18	      15	  73351692 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127068458 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127195328 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 126688094 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 126784604 ns/op	  13200679 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/1000K-18	       8	 127076568 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154419119 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154722607 ns/op	  17048160 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154588238 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154538000 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_unique_values/bwarr/2000K-18	       7	 154613881 ns/op	  17048160 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 290142386 ns/op	  26413572 held-B/op	37895284 B/op	  137573 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 289620979 ns/op	  26413572 held-B/op	37895284 B/op	  137573 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 290172323 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 289657469 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/2000K-18	       4	 289785073 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 324632583 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 324326250 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 322938552 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 322683614 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_unique_values/bwarr/4000K-18	       4	 321696417 ns/op	  34091836 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 695566854 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 700394750 ns/op	  52842488 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 695118646 ns/op	  52842440 held-B/op	75803448 B/op	  275217 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 692155208 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkinsert_unique_values/btree_replaceorinsert_doesnt_support_insert/4000K-18	       2	 690571166 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      31	  37681969 ns/op	   1068532 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      31	  37497664 ns/op	   1068528 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      31	  37539824 ns/op	   1068539 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      31	  37492231 ns/op	   1068535 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/100K-18	      31	  37579004 ns/op	   1068535 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     129	   9133591 ns/op	   1321226 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     130	   9171264 ns/op	   1321219 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     130	   9132205 ns/op	   1321219 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     130	   9117949 ns/op	   1321222 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/100K-18	     128	   9250580 ns/op	   1321221 held-B/op	 1896592 B/op	    6898 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	      10	 110686596 ns/op	   2134619 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	      10	 110580246 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	      10	 110994667 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	      10	 110843738 ns/op	   2134619 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/250K-18	      10	 110562312 ns/op	   2134608 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      43	  26399248 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26505479 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26340991 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26339568 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/250K-18	      44	  26340234 ns/op	   3301248 held-B/op	 4736560 B/op	   17218 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 250430437 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       5	 251047317 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 252602281 ns/op	   4265240 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 251245344 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/500K-18	       4	 250201886 ns/op	   4265184 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      20	  58182463 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      19	  58032020 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      19	  58251184 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      19	  60250366 ns/op	   6615302 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/500K-18	      20	  58114902 ns/op	   6615296 held-B/op	 9495024 B/op	   34468 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 572628522 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 567561021 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 564645458 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 566903520 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/1000K-18	       2	 564461146 ns/op	   8526224 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127417266 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127443724 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127371995 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 128200536 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/1000K-18	       8	 127344834 ns/op	  13200000 held-B/op	18941168 B/op	   68759 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1293984126 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1278162458 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1278475209 ns/op	  17048240 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1277273626 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/2000K-18	       1	1276668959 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 290715688 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 291138271 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 289903854 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 290015625 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/2000K-18	       4	 293418458 ns/op	  26413568 held-B/op	37895280 B/op	  137573 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	2909489667 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	2893735209 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	2900053625 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	2902517084 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkreplaceorinsert_unique_collection/bwarr/4000K-18	       1	3045294417 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 691990000 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 694640646 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 690561458 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 691261396 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkreplaceorinsert_unique_collection/btree/4000K-18	       2	 710033708 ns/op	  52842432 held-B/op	75803440 B/op	  275217 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1105	   1097320 ns/op	   1068527 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1112	   1109946 ns/op	   1068529 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1076	   1105160 ns/op	   1068534 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1113	   1106891 ns/op	   1068536 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/100K-18	    1089	   1105493 ns/op	   1068528 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     304	   3916301 ns/op	   1059313 held-B/op	 1061520 B/op	    6583 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     300	   3787260 ns/op	   1059314 held-B/op	 1061520 B/op	    6583 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     302	   3947215 ns/op	   1059289 held-B/op	 1061520 B/op	    6583 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     306	   3824335 ns/op	   1059315 held-B/op	 1061520 B/op	    6583 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     304	   3893056 ns/op	   1059313 held-B/op	 1061520 B/op	    6583 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     462	   2604381 ns/op	   2134598 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     463	   2615163 ns/op	   2134611 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     459	   2601834 ns/op	   2134614 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     458	   2610216 ns/op	   2134612 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/250K-18	     465	   2570708 ns/op	   2134612 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  11208866 ns/op	   2646216 held-B/op	 2648496 B/op	   16413 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  11037265 ns/op	   2646216 held-B/op	 2648496 B/op	   16413 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  10903019 ns/op	   2646216 held-B/op	 2648496 B/op	   16413 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  10920805 ns/op	   2646211 held-B/op	 2648496 B/op	   16413 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     100	  10875280 ns/op	   2646209 held-B/op	 2648496 B/op	   16413 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     229	   5235592 ns/op	   4265191 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     228	   5253787 ns/op	   4265190 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     226	   5239551 ns/op	   4265159 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     228	   5253020 ns/op	   4265190 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/500K-18	     228	   5233144 ns/op	   4265159 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      49	  22208906 ns/op	   5291655 held-B/op	 5294064 B/op	   32797 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      50	  21883747 ns/op	   5291650 held-B/op	 5294064 B/op	   32797 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      54	  21547286 ns/op	   5291648 held-B/op	 5294064 B/op	   32797 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      54	  21877203 ns/op	   5291648 held-B/op	 5294064 B/op	   32797 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      52	  21625329 ns/op	   5291652 held-B/op	 5294064 B/op	   32797 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10677826 ns/op	   8526232 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10660151 ns/op	   8526230 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10691647 ns/op	   8526233 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10632058 ns/op	   8526231 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/1000K-18	     100	  10713699 ns/op	   8526231 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      25	  43736097 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      26	  43131750 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      27	  43120370 ns/op	  10581632 held-B/op	10584304 B/op	   65558 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      27	  42981074 ns/op	  10581636 held-B/op	10584304 B/op	   65558 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      26	  43493447 ns/op	  10581636 held-B/op	10584304 B/op	   65558 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      54	  21741335 ns/op	  17048001 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      55	  21926464 ns/op	  17048138 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      55	  21464095 ns/op	  17048128 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      54	  21403611 ns/op	  17048136 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/2000K-18	      55	  21437887 ns/op	  17048140 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      12	  86850010 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      13	  86291160 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      13	  87186253 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      13	  86786551 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      13	  86594260 ns/op	  21162752 held-B/op	21165936 B/op	  131084 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      25	  43426188 ns/op	  34091821 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  43725159 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  43423029 ns/op	  34091817 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  43526720 ns/op	  34091812 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_decreasing_sequence/bwarr/4000K-18	      26	  43523324 ns/op	  34091812 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 188613424 ns/op	  42324967 held-B/op	42327296 B/op	  262137 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 184059688 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 183055403 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 185107188 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
+Benchmarkinsert_decreasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 183431118 ns/op	  42324080 held-B/op	42327296 B/op	  262137 allocs/op
+Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  10363801 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  10345060 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  10415002 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  10378072 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/100K-18	     100	  10291277 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/100K-18	     138	   8659114 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/100K-18	     138	   8647104 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/100K-18	     139	   8626742 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/100K-18	     139	   8602269 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/100K-18	     138	   8628097 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/250K-18	      32	  36383800 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/250K-18	      32	  36542315 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/250K-18	      32	  36553611 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/250K-18	      32	  36606385 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/250K-18	      32	  36575711 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/250K-18	      44	  26647991 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/250K-18	      44	  26509787 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/250K-18	      44	  26473338 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/250K-18	      44	  26456762 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/250K-18	      44	  26882360 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/500K-18	      14	  80700711 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/500K-18	      13	  81908577 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/500K-18	      14	  81893176 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/500K-18	      14	  81053027 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/500K-18	      14	  80685589 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/500K-18	      20	  58937017 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/500K-18	      19	  58910792 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/500K-18	      20	  58697644 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/500K-18	      18	  58664153 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/500K-18	      20	  58588158 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/1000K-18	       6	 178664396 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/1000K-18	       6	 179058597 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/1000K-18	       6	 182093306 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/1000K-18	       6	 183081472 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/1000K-18	       6	 183197229 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/1000K-18	       8	 130326438 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/1000K-18	       8	 133994583 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/1000K-18	       8	 130841057 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/1000K-18	       8	 130660276 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/1000K-18	       8	 131558193 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/2000K-18	       3	 401169139 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/2000K-18	       3	 400095625 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/2000K-18	       3	 397182875 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/2000K-18	       3	 397678820 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/2000K-18	       3	 398634458 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/2000K-18	       3	 353613347 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/2000K-18	       4	 320450729 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/2000K-18	       4	 320748052 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/2000K-18	       4	 321669334 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/2000K-18	       4	 321601396 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/4000K-18	       2	 956405708 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/4000K-18	       2	 953004854 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/4000K-18	       2	 957986834 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/4000K-18	       2	 953538979 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/bwarr/4000K-18	       2	 954559938 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/4000K-18	       2	 813639396 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/4000K-18	       2	 812234646 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/4000K-18	       2	 808550666 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/4000K-18	       2	 836852229 ns/op	       0 B/op	       0 allocs/op
+Benchmarkget_all_values_by_key/btree/4000K-18	       2	 811069084 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1338	    898098 ns/op	    1424 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1348	    884899 ns/op	    1424 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1363	    879186 ns/op	    1424 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1342	    879458 ns/op	    1424 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/100K-18	    1353	    883555 ns/op	    1424 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/100K-18	    7810	    160053 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/100K-18	    7934	    157456 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/100K-18	    7801	    162294 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/100K-18	    7168	    164154 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/100K-18	    6721	    156390 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     366	   3280739 ns/op	    1552 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     363	   3295450 ns/op	    1552 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     362	   3300032 ns/op	    1552 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     361	   3297680 ns/op	    1552 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/250K-18	     361	   3378910 ns/op	    1552 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/250K-18	    2821	    421554 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/250K-18	    2799	    418452 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/250K-18	    3049	    400082 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/250K-18	    2924	    390044 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/250K-18	    2762	    424669 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     182	   6576230 ns/op	    1568 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     182	   6569052 ns/op	    1568 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     181	   6573411 ns/op	    1568 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     182	   6566987 ns/op	    1568 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/500K-18	     181	   6559557 ns/op	    1568 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/500K-18	    1410	    825651 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/500K-18	    1383	    838776 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/500K-18	    1417	    798755 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/500K-18	    1468	    820315 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/500K-18	    1490	    796014 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      88	  13093572 ns/op	    1696 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      91	  13080103 ns/op	    1696 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      91	  13108045 ns/op	    1696 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      88	  13118399 ns/op	    1696 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/1000K-18	      91	  13106883 ns/op	    1696 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/1000K-18	     711	   1727692 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/1000K-18	     678	   1767364 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/1000K-18	     649	   1748052 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/1000K-18	     693	   1702176 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/1000K-18	     696	   1742494 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      45	  27633683 ns/op	    1712 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      45	  26211526 ns/op	    1712 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      45	  26333247 ns/op	    1712 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      45	  26349528 ns/op	    1712 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/2000K-18	      44	  26545743 ns/op	    1712 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/2000K-18	     226	   4747149 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/2000K-18	     252	   4723179 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/2000K-18	     254	   4728409 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/2000K-18	     252	   4676801 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/2000K-18	     252	   4576412 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      21	  52445696 ns/op	    1968 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      21	  52579379 ns/op	    1968 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      22	  52612263 ns/op	    1968 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      22	  52701051 ns/op	    1968 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/bwarr/4000K-18	      22	  52489780 ns/op	    1968 B/op	       2 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/4000K-18	      93	  11077453 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/4000K-18	      93	  10820767 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/4000K-18	      92	  11253389 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/4000K-18	      90	  11146209 ns/op	       0 B/op	       0 allocs/op
+Benchmarkordered_iteration_over_all_values/btree/4000K-18	      92	  11143174 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12403	     95940 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12541	     94533 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12805	     94014 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   13033	     92948 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/100K-18	   12672	     96238 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    6903	    160153 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    7527	    161694 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    7287	    160904 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    7352	    158329 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/100K-18	    6945	    162079 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    4950	    234238 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5036	    233992 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5018	    236161 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    5228	    232613 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/250K-18	    4947	    235793 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    2943	    412245 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    2918	    407779 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    2875	    408244 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    3028	    400918 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/250K-18	    3008	    390242 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2514	    464020 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2565	    471021 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2463	    485077 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2546	    479746 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/500K-18	    2512	    464741 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1513	    794819 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1436	    818352 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1473	    809857 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1476	    798170 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/500K-18	    1512	    795280 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1320	    930653 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1304	    936775 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1256	    942870 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1261	    936493 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/1000K-18	    1278	    939067 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     709	   1689327 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     693	   1691970 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     709	   1706345 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     688	   1720975 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/1000K-18	     679	   1742945 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     648	   1870452 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     630	   1874142 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     640	   1856764 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     634	   1911750 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/2000K-18	     643	   1892051 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     252	   4744934 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     252	   4693087 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     254	   4731498 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     250	   4664863 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/2000K-18	     256	   4613076 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     321	   3792201 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     324	   3586196 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     322	   3745957 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     313	   3821482 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/bwarr_unorderedwalk/4000K-18	     319	   3841658 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	     108	  11088624 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	      92	  11037334 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	      91	  11186231 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	      94	  10970745 ns/op	       0 B/op	       0 allocs/op
+Benchmarkunordered_iteration_over_all_values/btree_ascend_no_unordered_walk/4000K-18	     108	  11175286 ns/op	       0 B/op	       0 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1250	    968089 ns/op	   1068536 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1240	    950328 ns/op	   1068525 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1261	    951951 ns/op	   1068525 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1207	    947795 ns/op	   1068531 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/100K-18	    1296	    946104 ns/op	   1068526 held-B/op	 1069888 B/op	     104 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     372	   3202628 ns/op	   1908722 held-B/op	 2760336 B/op	    9901 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     373	   3211874 ns/op	   1908721 held-B/op	 2760336 B/op	    9901 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     373	   3207426 ns/op	   1908721 held-B/op	 2760336 B/op	    9901 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     373	   3207606 ns/op	   1908721 held-B/op	 2760336 B/op	    9901 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/100K-18	     369	   3193466 ns/op	   1908721 held-B/op	 2760336 B/op	    9901 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/250K-18	     518	   2312798 ns/op	   2134609 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/250K-18	     519	   2314595 ns/op	   2134610 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/250K-18	     519	   2326750 ns/op	   2134609 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/250K-18	     517	   2329993 ns/op	   2134611 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/250K-18	     516	   2346818 ns/op	   2134613 held-B/op	 2136720 B/op	     112 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     134	   8851553 ns/op	   4773315 held-B/op	 6902704 B/op	   24722 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     135	   8749304 ns/op	   4773314 held-B/op	 6902704 B/op	   24722 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     135	   8782504 ns/op	   4773314 held-B/op	 6902704 B/op	   24722 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     135	   8777918 ns/op	   4773320 held-B/op	 6902704 B/op	   24722 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/250K-18	     135	   8817588 ns/op	   4773314 held-B/op	 6902704 B/op	   24722 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/500K-18	     252	   4753456 ns/op	   4265186 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/500K-18	     253	   4759722 ns/op	   4265187 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/500K-18	     247	   4801293 ns/op	   4265186 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/500K-18	     252	   4752573 ns/op	   4265189 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/500K-18	     252	   4739538 ns/op	   4265191 held-B/op	 4267344 B/op	     119 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      62	  18468807 ns/op	   9547648 held-B/op	13806064 B/op	   49422 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      63	  18490020 ns/op	   9547652 held-B/op	13806064 B/op	   49422 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      63	  18506073 ns/op	   9547648 held-B/op	13806064 B/op	   49422 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      64	  18517661 ns/op	   9547650 held-B/op	13806064 B/op	   49422 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/500K-18	      64	  18475666 ns/op	   9547648 held-B/op	13806064 B/op	   49422 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     122	   9684459 ns/op	   8526229 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     122	   9737796 ns/op	   8526230 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     122	   9728825 ns/op	   8526235 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     122	   9764118 ns/op	   8526238 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/1000K-18	     122	   9741226 ns/op	   8526234 held-B/op	 8528432 B/op	     127 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      30	  38619671 ns/op	  19095709 held-B/op	27611377 B/op	   98814 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      31	  38133574 ns/op	  19095168 held-B/op	27611376 B/op	   98814 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      30	  38150632 ns/op	  19095168 held-B/op	27611376 B/op	   98814 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      31	  38119938 ns/op	  19095169 held-B/op	27611377 B/op	   98814 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/1000K-18	      31	  38130268 ns/op	  19095169 held-B/op	27611377 B/op	   98814 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      61	  19425876 ns/op	  17048135 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      60	  19451799 ns/op	  17048137 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      61	  19551874 ns/op	  17048143 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      61	  19426865 ns/op	  17048132 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/2000K-18	      61	  19398753 ns/op	  17048012 held-B/op	17050384 B/op	     135 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      14	  79166524 ns/op	  38192508 held-B/op	55224688 B/op	  197605 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      14	  79376229 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      14	  79597268 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      14	  79536479 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/2000K-18	      14	  79337458 ns/op	  38192128 held-B/op	55224688 B/op	  197605 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      30	  38856036 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      30	  39098230 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      30	  39261872 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      28	  39208585 ns/op	  34091820 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_increasing_sequence/bwarr/4000K-18	      30	  39222193 ns/op	  34091808 held-B/op	34094112 B/op	     143 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 172478347 ns/op	  76386791 held-B/op	110450944 B/op	  395191 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 174009903 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 172944958 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 173009153 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
+Benchmarkinsert_increasing_sequence/btree_replaceorinsert_doesnt_support_insert/4000K-18	       6	 173023056 ns/op	  76385904 held-B/op	110450944 B/op	  395191 allocs/op
+Benchmarkdelete_all_values/bwarr/100K-18	     138	   8713481 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/100K-18	     138	   8708291 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/100K-18	     138	   8662839 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/100K-18	     136	   8678035 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/100K-18	     138	   8651412 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/btree/100K-18	     122	   9782387 ns/op	   24064 B/op	      47 allocs/op
+Benchmarkdelete_all_values/btree/100K-18	     122	   9773571 ns/op	   24064 B/op	      47 allocs/op
+Benchmarkdelete_all_values/btree/100K-18	     122	   9808876 ns/op	   24064 B/op	      47 allocs/op
+Benchmarkdelete_all_values/btree/100K-18	     122	   9780490 ns/op	   24064 B/op	      47 allocs/op
+Benchmarkdelete_all_values/btree/100K-18	     122	   9881290 ns/op	   24064 B/op	      47 allocs/op
+Benchmarkdelete_all_values/bwarr/250K-18	      49	  23724743 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/250K-18	      49	  23730986 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/250K-18	      49	  23701360 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/250K-18	      49	  23758805 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/250K-18	      49	  23706641 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/btree/250K-18	      42	  27895818 ns/op	   59904 B/op	     117 allocs/op
+Benchmarkdelete_all_values/btree/250K-18	      42	  27783683 ns/op	   59904 B/op	     117 allocs/op
+Benchmarkdelete_all_values/btree/250K-18	      42	  27837275 ns/op	   59904 B/op	     117 allocs/op
+Benchmarkdelete_all_values/btree/250K-18	      42	  27784564 ns/op	   59904 B/op	     117 allocs/op
+Benchmarkdelete_all_values/btree/250K-18	      42	  27793965 ns/op	   59904 B/op	     117 allocs/op
+Benchmarkdelete_all_values/bwarr/500K-18	      22	  51280354 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/500K-18	      22	  51239989 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/500K-18	      22	  51102420 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/500K-18	      22	  51080057 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/500K-18	      22	  51057718 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/btree/500K-18	      19	  61482903 ns/op	  108544 B/op	     212 allocs/op
+Benchmarkdelete_all_values/btree/500K-18	      19	  61231379 ns/op	  108544 B/op	     212 allocs/op
+Benchmarkdelete_all_values/btree/500K-18	      19	  61213926 ns/op	  108544 B/op	     212 allocs/op
+Benchmarkdelete_all_values/btree/500K-18	      19	  61166807 ns/op	  108544 B/op	     212 allocs/op
+Benchmarkdelete_all_values/btree/500K-18	      19	  61370537 ns/op	  108544 B/op	     212 allocs/op
+Benchmarkdelete_all_values/bwarr/1000K-18	      10	 110765121 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/1000K-18	      10	 110876442 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/1000K-18	      10	 110615837 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/1000K-18	      10	 110461175 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/1000K-18	      10	 110501721 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/btree/1000K-18	       8	 134561401 ns/op	  211968 B/op	     414 allocs/op
+Benchmarkdelete_all_values/btree/1000K-18	       8	 134407521 ns/op	  211968 B/op	     414 allocs/op
+Benchmarkdelete_all_values/btree/1000K-18	       8	 134842745 ns/op	  211968 B/op	     414 allocs/op
+Benchmarkdelete_all_values/btree/1000K-18	       8	 134454953 ns/op	  211968 B/op	     414 allocs/op
+Benchmarkdelete_all_values/btree/1000K-18	       8	 134470422 ns/op	  211968 B/op	     414 allocs/op
+Benchmarkdelete_all_values/bwarr/2000K-18	       5	 238999017 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/2000K-18	       5	 240125950 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/2000K-18	       5	 240306958 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/2000K-18	       5	 241522392 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/2000K-18	       5	 239233492 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/btree/2000K-18	       4	 307379271 ns/op	  449024 B/op	     877 allocs/op
+Benchmarkdelete_all_values/btree/2000K-18	       4	 307444500 ns/op	  449024 B/op	     877 allocs/op
+Benchmarkdelete_all_values/btree/2000K-18	       4	 307507240 ns/op	  449024 B/op	     877 allocs/op
+Benchmarkdelete_all_values/btree/2000K-18	       4	 307803521 ns/op	  449024 B/op	     877 allocs/op
+Benchmarkdelete_all_values/btree/2000K-18	       4	 308376864 ns/op	  449024 B/op	     877 allocs/op
+Benchmarkdelete_all_values/bwarr/4000K-18	       2	 531418792 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/4000K-18	       2	 534805375 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/4000K-18	       2	 536106730 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/4000K-18	       2	 533269979 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/bwarr/4000K-18	       2	 534352500 ns/op	       0 B/op	       0 allocs/op
+Benchmarkdelete_all_values/btree/4000K-18	       2	 761213083 ns/op	  933376 B/op	    1823 allocs/op
+Benchmarkdelete_all_values/btree/4000K-18	       2	 760067376 ns/op	  933376 B/op	    1823 allocs/op
+Benchmarkdelete_all_values/btree/4000K-18	       2	 759465646 ns/op	  933376 B/op	    1823 allocs/op
+Benchmarkdelete_all_values/btree/4000K-18	       2	 763393417 ns/op	  933376 B/op	    1823 allocs/op
+Benchmarkdelete_all_values/btree/4000K-18	       2	 756981480 ns/op	  933376 B/op	    1823 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/150K-18	      84	  14324913 ns/op	   2133977 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/150K-18	      82	  14290314 ns/op	   2133979 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/150K-18	      82	  14219629 ns/op	   2133983 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/150K-18	      82	  14254086 ns/op	   2133987 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/150K-18	      82	  14238019 ns/op	   2133980 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      70	  16602470 ns/op	   2153701 held-B/op	  243456 B/op	     737 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      70	  16637763 ns/op	   2153699 held-B/op	  243456 B/op	     737 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      64	  16712551 ns/op	   2153696 held-B/op	  243456 B/op	     737 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      70	  16591223 ns/op	   2153701 held-B/op	  243456 B/op	     737 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/150K-18	      70	  16613920 ns/op	   2153696 held-B/op	  243456 B/op	     737 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/300K-18	      37	  30840475 ns/op	   4264562 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/300K-18	      38	  30866825 ns/op	   4264550 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/300K-18	      38	  30941938 ns/op	   4264562 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/300K-18	      38	  30834052 ns/op	   4264562 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/300K-18	      37	  30856373 ns/op	   4264574 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36613570 ns/op	   4283840 held-B/op	  485568 B/op	    1521 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36581464 ns/op	   4283844 held-B/op	  485568 B/op	    1521 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36581484 ns/op	   4283840 held-B/op	  485568 B/op	    1521 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36567729 ns/op	   4283840 held-B/op	  485568 B/op	    1521 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/300K-18	      32	  36557477 ns/op	   4283844 held-B/op	  485568 B/op	    1521 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/600K-18	      16	  67431253 ns/op	   8525719 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/600K-18	      16	  67494393 ns/op	   8525733 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/600K-18	      16	  67476495 ns/op	   8525733 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/600K-18	      16	  67315167 ns/op	   8525726 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/600K-18	      16	  67233664 ns/op	   8525740 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79814268 ns/op	   8554248 held-B/op	  969920 B/op	    3027 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  80316589 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79672482 ns/op	   8554248 held-B/op	  969920 B/op	    3027 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79574988 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/600K-18	      14	  79476420 ns/op	   8554240 held-B/op	  969920 B/op	    3027 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       7	 145539048 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       7	 146041101 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       7	 145888000 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       7	 145989958 ns/op	  17047648 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/1200K-18	       7	 146228619 ns/op	  17047616 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 179102139 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 179019111 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 179132958 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 179224083 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/1200K-18	       6	 179256493 ns/op	  17073344 held-B/op	 1895296 B/op	    5922 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       4	 331305479 ns/op	  34091352 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       4	 331326188 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       4	 329659208 ns/op	  34091352 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       4	 331696792 ns/op	  34091296 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/2400K-18	       4	 332085594 ns/op	  34091324 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 441218097 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 440769195 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 449115973 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 450174014 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/2400K-18	       3	 449360806 ns/op	  34105856 held-B/op	 3766848 B/op	   11787 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       2	 828432000 ns/op	  68178664 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       2	 829064688 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       2	 832112375 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       2	 828524771 ns/op	  68178664 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/bwarr/4800K-18	       2	 827499979 ns/op	  68178608 held-B/op	       0 B/op	       0 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1164018541 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1166694875 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1167231625 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1166818542 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op
+Benchmarkmixed_insert_get_delete/btree_replaceorinsert_doesnt_support_insert/4800K-18	       1	1163581666 ns/op	  68179456 held-B/op	 7549696 B/op	   23546 allocs/op

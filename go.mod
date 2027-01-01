@@ -3,7 +3,7 @@ module github.com/dronnix/bwarr-bench
 go 1.26.0
 
 require (
-	github.com/dronnix/bwarr v1.2.2
+	github.com/dronnix/bwarr v1.2.3
 	github.com/google/btree v1.1.3
 	gonum.org/v1/plot v0.17.0
 )
