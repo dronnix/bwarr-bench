@@ -113,7 +113,7 @@ func main() {
 		graphs := []struct {
 			suffix string
 			metric metric
-		}{{"", timeMetric()}}
+		}{{"", primaryMetric(comp)}}
 		if comp.MeasureAllocs {
 			graphs = append(graphs,
 				struct {
@@ -145,6 +145,15 @@ func main() {
 	}
 
 	log.Printf("Done! Generated %d graphs", graphCount)
+}
+
+// primaryMetric returns the metric of a comparison's main graph (the file without a
+// suffix): the total time, or the max insert latency for a comparison that measures it.
+func primaryMetric(comp *benchmark.Comparison) metric {
+	if comp.MaxLatency {
+		return maxLatencyMetric()
+	}
+	return timeMetric()
 }
 
 // attachRuns gives every comparison one Run per size: its own Sizes if it has them,
@@ -220,6 +229,17 @@ func buildComparisons() []benchmark.Comparison {
 				{Name: seriesBwarr, Func: benchmark.BenchBWArrInsert},
 				{Name: seriesBtreeReplaceOrInsert, Func: benchmark.BenchBTreeInsert},
 			},
+		},
+		{
+			// The same build as "Insert (duplicates allowed)", but the graph shows the
+			// longest single insert instead of the total time.
+			Name:     "Insert: max latency of a single insert",
+			FileName: "insert_max_latency",
+			Series: []benchmark.Series{
+				{Name: seriesBwarr, Func: benchmark.BenchBWArrInsertLatency},
+				{Name: seriesBtreeReplaceOrInsert, Func: benchmark.BenchBTreeInsertLatency},
+			},
+			MaxLatency: true,
 		},
 		{
 			Name: "Get all values by key",

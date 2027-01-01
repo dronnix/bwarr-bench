@@ -499,3 +499,29 @@ func TestNewSeries_HeldMetricIsTotalMegabytes(t *testing.T) {
 		t.Errorf("held memory = %v MB, want 3", got)
 	}
 }
+
+func TestNewSeries_MaxLatencyMetric(t *testing.T) {
+	runs := []benchmark.Run{{
+		Params: benchmark.Params{ElementsToApply: 1000},
+		Results: []benchmark.Result{{
+			MaxLatency:    2 * time.Millisecond,
+			MaxLatencyMin: 1500 * time.Microsecond,
+			MaxLatencyMax: 3 * time.Millisecond,
+		}},
+	}}
+	s := newSeries(runs, 0, maxLatencyMetric())
+	low, high := s.YError(0)
+	if y := s.XYs[0].Y; y != 2 || low != 0.5 || high != 1 {
+		t.Errorf("max latency = %v ms with bars -%v/+%v, want 2 with -0.5/+1", y, low, high)
+	}
+}
+
+func TestPrimaryMetric(t *testing.T) {
+	r := benchmark.Result{ExecTimePerOp: 7 * time.Millisecond, MaxLatency: 2 * time.Millisecond}
+	if got, _, _ := primaryMetric(&benchmark.Comparison{}).extract(r); got != 7 {
+		t.Errorf("default primary metric = %v, want the total time 7", got)
+	}
+	if got, _, _ := primaryMetric(&benchmark.Comparison{MaxLatency: true}).extract(r); got != 2 {
+		t.Errorf("primary metric with MaxLatency = %v, want the max latency 2", got)
+	}
+}

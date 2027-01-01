@@ -95,6 +95,11 @@ func BenchmarkBTree_InsertDecreasing(b *testing.B) {
 	benchDataset(b, BenchBTreeInsert, GenerateDecreasingDataset)
 }
 
+// Case 4: the longest delay between two consecutive inserts during the build of case 1.
+
+func BenchmarkBWArr_InsertMaxLatency(b *testing.B) { benchValues(b, BenchBWArrInsertLatency) }
+func BenchmarkBTree_InsertMaxLatency(b *testing.B) { benchValues(b, BenchBTreeInsertLatency) }
+
 // Get: look up every value by key in a pre-populated structure.
 
 func BenchmarkBWArr_Get(b *testing.B) { benchValues(b, BenchBWArrGet) }

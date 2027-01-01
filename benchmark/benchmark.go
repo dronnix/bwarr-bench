@@ -5,6 +5,7 @@ import (
 	"math"
 	"math/rand"
 	"runtime"
+	"slices"
 	"testing"
 	"time"
 
@@ -83,6 +84,64 @@ func (h *heldMeter) report(b *testing.B) {
 	b.ReportMetric(float64(h.sum)/float64(b.N), HeldBytesMetric)
 }
 
+// MaxLatencyMetric is the unit of the custom benchmark metric for the longest delay
+// between two consecutive inserts while a structure grows from empty to its full size.
+// ns/op is the time of the whole build, i.e. the amortized cost; this metric is the
+// worst single insert inside it.
+const MaxLatencyMetric = "max-ns/insert"
+
+// latencyMeter finds the longest delay between two consecutive inserts in each pass of
+// a benchmark (one build of the structure) and reports the median over all passes as
+// MaxLatencyMetric. The median keeps what happens in every pass (the structure's own
+// work, its allocations, the GC they cause) and drops a rare hiccup of the machine.
+type latencyMeter struct {
+	start  time.Time       // Start of the current pass
+	prev   time.Duration   // Time of the previous tick, since start
+	worst  time.Duration   // Longest delay of the current pass
+	maxima []time.Duration // Longest delay of every finished pass
+}
+
+// begin starts a pass. Call it right before the first insert.
+func (l *latencyMeter) begin() {
+	l.start = time.Now()
+	l.prev = 0
+	l.worst = 0
+}
+
+// tick records the end of one insert. The delay since the previous tick (or since
+// begin) is the latency of that insert plus one clock read. time.Since reads only the
+// monotonic clock, which keeps the read cheap.
+func (l *latencyMeter) tick() {
+	now := time.Since(l.start)
+	if d := now - l.prev; d > l.worst {
+		l.worst = d
+	}
+	l.prev = now
+}
+
+// end finishes a pass.
+func (l *latencyMeter) end() { l.maxima = append(l.maxima, l.worst) }
+
+// median returns the median of the pass maxima (the mean of the two middle values for
+// an even number of passes), or 0 if there was no pass.
+func (l *latencyMeter) median() time.Duration {
+	n := len(l.maxima)
+	if n == 0 {
+		return 0
+	}
+	sorted := slices.Sorted(slices.Values(l.maxima))
+	if n%2 == 1 {
+		return sorted[n/2]
+	}
+	return (sorted[n/2-1] + sorted[n/2]) / 2 //nolint:mnd // Mean of the two middle values
+}
+
+// report publishes the median of the pass maxima.
+func (l *latencyMeter) report(b *testing.B) {
+	b.Helper()
+	b.ReportMetric(float64(l.median()), MaxLatencyMetric)
+}
+
 // Series is one line on a graph: a named implementation of the operation under test.
 type Series struct {
 	Name string // Legend label, e.g. "bwarr" or "btree (key+value)"
@@ -96,6 +155,7 @@ type Comparison struct {
 	FileName      string   // Base name for output files; derived from Name when empty
 	MeasureAllocs bool     // Whether to measure allocations
 	MeasureHeld   bool     // Whether to graph held memory; every Series must report HeldBytesMetric
+	MaxLatency    bool     // Graph the max insert latency instead of the total time; every Series must report MaxLatencyMetric
 	Series        []Series // Implementations under comparison, in legend order
 	// Dataset generates the InitValues for a run of n elements. nil means the default
 	// shared dataset of unique random values.
@@ -127,6 +187,9 @@ type Result struct {
 	AllocsPerOp     uint64                    // Mean number of allocations per operation
 	AllocBytesPerOp uint64                    // Mean bytes allocated per operation
 	HeldBytesPerOp  uint64                    // Mean bytes held after the operation (HeldBytesMetric); 0 if not reported
+	MaxLatency      time.Duration             // Mean over all repetitions of the max insert latency (MaxLatencyMetric); 0 if not reported
+	MaxLatencyMin   time.Duration             // Repetition with the smallest max insert latency
+	MaxLatencyMax   time.Duration             // Repetition with the largest max insert latency
 	Samples         []testing.BenchmarkResult // Raw result of every repetition, in benchstat-compatible form
 }
 
@@ -174,8 +237,9 @@ func Aggregate(samples []testing.BenchmarkResult) Result {
 	}
 
 	var (
-		sumNs, sumAllocs, sumBytes, sumHeld float64
-		minNs, maxNs                        = math.Inf(1), math.Inf(-1)
+		sumNs, sumAllocs, sumBytes, sumHeld, sumLat float64
+		minNs, maxNs                                = math.Inf(1), math.Inf(-1)
+		minLat, maxLat                              = math.Inf(1), math.Inf(-1)
 	)
 	for _, s := range samples {
 		ns := float64(s.NsPerOp())
@@ -185,6 +249,10 @@ func Aggregate(samples []testing.BenchmarkResult) Result {
 		sumAllocs += float64(s.AllocsPerOp())
 		sumBytes += float64(s.AllocedBytesPerOp())
 		sumHeld += s.Extra[HeldBytesMetric]
+		lat := s.Extra[MaxLatencyMetric]
+		sumLat += lat
+		minLat = math.Min(minLat, lat)
+		maxLat = math.Max(maxLat, lat)
 	}
 	mean := sumNs / float64(n)
 
@@ -206,6 +274,9 @@ func Aggregate(samples []testing.BenchmarkResult) Result {
 		AllocsPerOp:     uint64(math.Round(sumAllocs / float64(n))), //nolint:gosec // AllocsPerOp is never negative
 		AllocBytesPerOp: uint64(math.Round(sumBytes / float64(n))),  //nolint:gosec // AllocedBytesPerOp is never negative
 		HeldBytesPerOp:  uint64(math.Round(sumHeld / float64(n))),   //nolint:gosec // Held bytes are never negative
+		MaxLatency:      time.Duration(sumLat / float64(n)),
+		MaxLatencyMin:   time.Duration(minLat),
+		MaxLatencyMax:   time.Duration(maxLat),
 		Samples:         samples,
 	}
 }
@@ -279,6 +350,64 @@ func BenchBTreeInsert(b *testing.B, params Params) {
 		runtime.KeepAlive(tree)
 	}
 	held.report(b)
+}
+
+// ---------------------------------------------------------------------------
+// Max insert latency: the same build as case 1, but the result is the longest delay
+// between two consecutive inserts instead of the total time. These are separate
+// functions because the clock read after every insert would distort the case 1 timings.
+// ---------------------------------------------------------------------------
+
+// BenchBWArrInsertLatency builds a bwarr from empty with Insert and reports the longest
+// delay between two consecutive inserts (MaxLatencyMetric).
+func BenchBWArrInsertLatency(b *testing.B, params Params) {
+	b.Helper()
+	values := params.InitValues
+
+	b.ReportAllocs()
+	b.ResetTimer()
+
+	var lat latencyMeter
+	for range b.N {
+		b.StopTimer()
+		runtime.GC()
+		bwa := bwarr.New(cmp.Compare[int64], 0)
+		b.StartTimer()
+
+		lat.begin()
+		for _, v := range values {
+			bwa.Insert(v)
+			lat.tick()
+		}
+		lat.end()
+	}
+	lat.report(b)
+}
+
+// BenchBTreeInsertLatency builds a btree from empty with ReplaceOrInsert and reports the
+// longest delay between two consecutive inserts (MaxLatencyMetric).
+func BenchBTreeInsertLatency(b *testing.B, params Params) {
+	b.Helper()
+	values := params.InitValues
+
+	b.ReportAllocs()
+	b.ResetTimer()
+
+	var lat latencyMeter
+	for range b.N {
+		b.StopTimer()
+		runtime.GC()
+		tree := btree.NewOrderedG[int64](BTreeDegree)
+		b.StartTimer()
+
+		lat.begin()
+		for _, v := range values {
+			tree.ReplaceOrInsert(v)
+			lat.tick()
+		}
+		lat.end()
+	}
+	lat.report(b)
 }
 
 // ---------------------------------------------------------------------------

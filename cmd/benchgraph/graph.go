@@ -104,6 +104,18 @@ func heldMetric() metric {
 	}
 }
 
+// maxLatencyMetric plots the longest delay between two consecutive inserts, as the mean
+// over repetitions with min..max error bars.
+func maxLatencyMetric() metric {
+	return metric{
+		yLabel: "Max insert latency (milliseconds, mean; bars = min..max over repetitions)",
+		extract: func(r benchmark.Result) (float64, float64, float64) {
+			mean := durationToMillis(r.MaxLatency)
+			return mean, mean - durationToMillis(r.MaxLatencyMin), durationToMillis(r.MaxLatencyMax) - mean
+		},
+	}
+}
+
 // durationToMillis converts a duration to milliseconds as a float.
 // Duration.Milliseconds() truncates to an integer, which turns sub-millisecond
 // results (e.g. iteration over 100K elements) into 0 on the graph.
