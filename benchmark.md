@@ -102,12 +102,12 @@ splits at most one node per tree level.
 
 | N | bwarr | btree |
 |---|---|---|
-| 100K | 0.50 ms | 0.008 ms |
-| 250K | 1.02 ms | 0.019 ms |
-| 500K | 2.04 ms | 0.019 ms |
-| 1M | 4.01 ms | 0.021 ms |
-| 2M | 8.10 ms | 0.022 ms |
-| 4M | 16.2 ms | 0.09 ms |
+| 100K | 0.50 ms | 0.009 ms |
+| 250K | 1.03 ms | 0.018 ms |
+| 500K | 2.05 ms | 0.019 ms |
+| 1M | 4.04 ms | 0.024 ms |
+| 2M | 8.14 ms | 0.028 ms |
+| 4M | 16.4 ms | 0.19 ms |
 
 bwarr's longest insert doubles when N doubles. It is insert number 2^k, where 2^k is
 the largest power of two not above N (number 2,097,152 for N = 4M), and it costs about
@@ -118,8 +118,9 @@ multiples of 2^19 about 4 ms each, and so on. The average stays at 81 ns per ins
 (case 1), because long inserts are rare: only one insert in 1024 merges 1024 elements
 or more.
 
-btree's longest insert is about 0.02 ms up to 2M and about 0.1 ms at 4M (between 0.05
-and 0.13 ms over the repetitions). In a separate check its longest inserts were at the
+btree's longest insert is 0.02 to 0.03 ms up to 2M. At 4M it is larger and less
+stable: 0.16 to 0.24 ms over the repetitions here, and about 0.1 ms in other runs. In a
+separate check its longest inserts were at the
 same position in every pass, which points to a GC cycle caused by the tree's own
 allocations and not to the insert itself.
 
@@ -133,6 +134,9 @@ machine does not decide the result. GC is enabled, as in the other benchmarks
 
 **Setup:** as in case 1. The total time of this build is not comparable with case 1,
 because it includes one clock read per insert
+
+The Y axis of the graph is logarithmic, because the two libraries differ by two orders
+of magnitude.
 
 ![Max latency of a single insert](images/insert_max_latency.png)
 

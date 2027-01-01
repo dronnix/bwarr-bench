@@ -5,9 +5,12 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"gonum.org/v1/plot/plotter"
 
 	"github.com/dronnix/bwarr-bench/benchmark"
 )
@@ -523,5 +526,69 @@ func TestPrimaryMetric(t *testing.T) {
 	}
 	if got, _, _ := primaryMetric(&benchmark.Comparison{MaxLatency: true}).extract(r); got != 2 {
 		t.Errorf("primary metric with MaxLatency = %v, want the max latency 2", got)
+	}
+}
+
+func TestGenerateGraph_LogScale(t *testing.T) {
+	comp := syntheticComparison()
+	out := filepath.Join(t.TempDir(), "log.png")
+
+	// The synthetic results carry no max latency: zero cannot be drawn on a log scale.
+	err := generateGraph(&comp, maxLatencyMetric(), out)
+	if err == nil {
+		t.Error("expected an error for zero values on a log scale")
+	}
+
+	for ri := range comp.Runs {
+		for si := range comp.Runs[ri].Results {
+			r := &comp.Runs[ri].Results[si]
+			r.MaxLatency = time.Duration(ri+1) * time.Duration(si*100+1) * time.Microsecond
+			r.MaxLatencyMin = r.MaxLatency / 2
+			r.MaxLatencyMax = r.MaxLatency * 2
+		}
+	}
+	err = generateGraph(&comp, maxLatencyMetric(), out)
+	if err != nil {
+		t.Fatalf("generateGraph: %v", err)
+	}
+	info, err := os.Stat(out)
+	if err != nil || info.Size() == 0 {
+		t.Errorf("output file missing or empty: %v", err)
+	}
+}
+
+func TestLog10Ticks(t *testing.T) {
+	lo, hi := math.Log10(0.006), math.Log10(66)
+	labels := []string{}
+	minor := 0
+	for _, tick := range (log10Ticks{}).Ticks(lo, hi) {
+		if tick.Value < lo || tick.Value > hi {
+			t.Errorf("tick %v is outside [%v, %v]", tick.Value, lo, hi)
+		}
+		if tick.Label == "" {
+			minor++
+			continue
+		}
+		labels = append(labels, tick.Label)
+	}
+	if want := []string{"0.01", "0.1", "1", "10"}; !slices.Equal(labels, want) {
+		t.Errorf("labelled ticks = %v, want %v", labels, want)
+	}
+	// 0.006..0.009 (4), 8 in each of the three full decades, 20..60 (5)
+	if minor != 4+3*8+5 {
+		t.Errorf("minor ticks = %d, want 33", minor)
+	}
+}
+
+func TestSeriesLog10(t *testing.T) {
+	s := series{
+		XYs:  plotter.XYs{{X: 100, Y: 10}},
+		errs: plotter.YErrors{{Low: 9, High: 90}},
+	}
+	got := s.log10()
+	low, high := got.YError(0)
+	const eps = 1e-9
+	if x, y := got.XYs[0].X, got.XYs[0].Y; x != 100 || math.Abs(y-1) > eps || math.Abs(low-1) > eps || math.Abs(high-1) > eps {
+		t.Errorf("log10 of 10 (-9/+90) at x=100: got y=%v (-%v/+%v) at x=%v, want 1 (-1/+1) at 100", y, low, high, x)
 	}
 }
