@@ -158,7 +158,7 @@ type Comparison struct {
 	MaxLatency    bool     // Graph the max insert latency instead of the total time; every Series must report MaxLatencyMetric
 	Series        []Series // Implementations under comparison, in legend order
 	// Dataset generates the InitValues for a run of n elements. nil means the default
-	// shared dataset of unique random values.
+	// dataset of unique random values (seeded, so identical in every comparison).
 	Dataset func(n int) []int64
 	// Sizes are the dataset sizes of this comparison. nil means the standard sizes.
 	Sizes []int
@@ -175,7 +175,7 @@ type Run struct {
 // Params contains parameters for running a single benchmark.
 type Params struct {
 	ElementsToApply int     // Number of elements to apply inside the benchmark
-	InitValues      []int64 // Pre-generated values to populate the data structures
+	InitValues      []int64 // Values to populate the data structures; nil in a Run means Execute generates them
 }
 
 // Result holds the performance metrics aggregated over all repetitions of a benchmark run.
@@ -201,12 +201,23 @@ type Func func(b *testing.B, params Params)
 // slow drift of the machine (thermal state, background load) affects every
 // implementation equally instead of only the one that runs last.
 // A count below 1 is treated as 1.
+//
+// A Run without InitValues gets them from the comparison's Dataset right before it is
+// measured and loses them right after, so every data point is measured with only its
+// own dataset on the heap. The datasets of other sizes or other comparisons would
+// enlarge the live heap and delay the GC, and the result of one point would depend on
+// what else was run. InitValues set by the caller are used as they are and kept.
 func (c *Comparison) Execute(count int) {
 	if count < 1 {
 		count = 1
 	}
 	for i := range c.Runs {
 		run := &c.Runs[i]
+		ownsDataset := run.InitValues == nil
+		if ownsDataset {
+			run.InitValues = c.dataset(run.ElementsToApply)
+		}
+
 		samples := make([][]testing.BenchmarkResult, len(c.Series))
 		for s := range samples {
 			samples[s] = make([]testing.BenchmarkResult, 0, count)
@@ -224,7 +235,21 @@ func (c *Comparison) Execute(count int) {
 		for s := range c.Series {
 			run.Results[s] = Aggregate(samples[s])
 		}
+
+		if ownsDataset {
+			run.InitValues = nil
+			runtime.GC()
+		}
 	}
+}
+
+// dataset returns the InitValues for a run of n elements: from Dataset if it is set,
+// the default unique random values otherwise.
+func (c *Comparison) dataset(n int) []int64 {
+	if c.Dataset != nil {
+		return c.Dataset(n)
+	}
+	return GenerateRandomDataset(n, Seed, math.MaxInt64)
 }
 
 // Aggregate computes mean, min, max and sample standard deviation of ns/op over

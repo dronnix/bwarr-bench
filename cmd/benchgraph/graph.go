@@ -113,8 +113,8 @@ func heldMetric() metric {
 
 // maxLatencyMetric plots the longest delay between two consecutive inserts, as the mean
 // over repetitions with min..max error bars. The Y axis is logarithmic, because the two
-// libraries differ by two orders of magnitude and the smaller one would be a flat line
-// at zero on a linear axis.
+// libraries differ by one to two orders of magnitude and the smaller one would be a flat
+// line at zero on a linear axis.
 func maxLatencyMetric() metric {
 	return metric{
 		yLabel: "Max insert latency (ms, log scale; mean, bars = min..max)",

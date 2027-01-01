@@ -142,6 +142,65 @@ func TestComparisonExecute(t *testing.T) {
 	}
 }
 
+// TestComparisonExecute_Datasets checks that Execute gives every run without values
+// its own dataset while it is measured and only then, and leaves the caller's values alone.
+func TestComparisonExecute_Datasets(t *testing.T) {
+	oneBenchIteration(t)
+
+	type seen struct {
+		n     int
+		first int64
+	}
+	var got []seen
+	record := func(_ *testing.B, p Params) {
+		if len(got) == 0 || got[len(got)-1].n != len(p.InitValues) {
+			got = append(got, seen{len(p.InitValues), p.InitValues[0]})
+		}
+	}
+	series := []Series{{Name: nameBwarr, Func: record}}
+
+	t.Run("default random dataset", func(t *testing.T) {
+		got = nil
+		c := Comparison{Series: series, Runs: []Run{{Params: Params{ElementsToApply: 100}}, {Params: Params{ElementsToApply: 300}}}}
+		c.Execute(1)
+
+		want100 := GenerateRandomDataset(100, Seed, math.MaxInt64)
+		want300 := GenerateRandomDataset(300, Seed, math.MaxInt64)
+		if !slices.Equal(got, []seen{{100, want100[0]}, {300, want300[0]}}) {
+			t.Errorf("benchmarks saw datasets %v, want the default random ones of 100 and 300 values", got)
+		}
+		for i, r := range c.Runs {
+			if r.InitValues != nil {
+				t.Errorf("run %d still holds its dataset after Execute", i)
+			}
+			if len(r.Results) != 1 {
+				t.Errorf("run %d has %d results, want 1", i, len(r.Results))
+			}
+		}
+	})
+
+	t.Run("own generator", func(t *testing.T) {
+		got = nil
+		c := Comparison{Series: series, Dataset: GenerateDecreasingDataset, Runs: []Run{{Params: Params{ElementsToApply: 50}}}}
+		c.Execute(1)
+		if !slices.Equal(got, []seen{{50, 49}}) {
+			t.Errorf("benchmarks saw datasets %v, want the decreasing one of 50 values", got)
+		}
+	})
+
+	t.Run("values set by the caller are used and kept", func(t *testing.T) {
+		got = nil
+		c := Comparison{Series: series, Runs: []Run{{Params: Params{ElementsToApply: 2, InitValues: []int64{7, 8, 9}}}}}
+		c.Execute(1)
+		if !slices.Equal(got, []seen{{3, 7}}) {
+			t.Errorf("benchmarks saw datasets %v, want the caller's 3 values", got)
+		}
+		if len(c.Runs[0].InitValues) != 3 {
+			t.Errorf("the caller's values were dropped")
+		}
+	})
+}
+
 func TestAggregate(t *testing.T) {
 	sample := func(ns int64, allocs, bytes uint64) testing.BenchmarkResult {
 		return testing.BenchmarkResult{N: 1, T: time.Duration(ns), MemAllocs: allocs, MemBytes: bytes}
