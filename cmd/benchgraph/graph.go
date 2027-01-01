@@ -3,7 +3,9 @@ package main
 import (
 	"fmt"
 	"image/color"
+	"math"
 	"sort"
+	"strconv"
 	"time"
 
 	"gonum.org/v1/plot"
@@ -29,6 +31,10 @@ const (
 	thousandDivisor = 1000.0
 	bytesToKB       = 1024.0
 	bytesToMB       = 1024.0 * 1024.0
+
+	// Padding of a logarithmic Y axis, as factors of the lowest and highest value.
+	logPadBelow = 1.5
+	logPadAbove = 4
 )
 
 // seriesStyle is the colour and point glyph of one line on a graph.
@@ -57,6 +63,7 @@ func seriesStyles() []seriesStyle {
 type metric struct {
 	yLabel      string
 	titleSuffix string
+	logY        bool // Logarithmic Y axis: for values that differ by orders of magnitude between series
 	extract     func(benchmark.Result) (value, errLow, errHigh float64)
 }
 
@@ -104,6 +111,21 @@ func heldMetric() metric {
 	}
 }
 
+// maxLatencyMetric plots the longest delay between two consecutive inserts, as the mean
+// over repetitions with min..max error bars. The Y axis is logarithmic, because the two
+// libraries differ by one to two orders of magnitude and the smaller one would be a flat
+// line at zero on a linear axis.
+func maxLatencyMetric() metric {
+	return metric{
+		yLabel: "Max insert latency (ms, log scale; mean, bars = min..max)",
+		logY:   true,
+		extract: func(r benchmark.Result) (float64, float64, float64) {
+			mean := durationToMillis(r.MaxLatency)
+			return mean, mean - durationToMillis(r.MaxLatencyMin), durationToMillis(r.MaxLatencyMax) - mean
+		},
+	}
+}
+
 // durationToMillis converts a duration to milliseconds as a float.
 // Duration.Milliseconds() truncates to an integer, which turns sub-millisecond
 // results (e.g. iteration over 100K elements) into 0 on the graph.
@@ -129,6 +151,52 @@ func (s series) hasErrors() bool {
 		}
 	}
 	return false
+}
+
+// log10Ticks marks an axis whose values are decimal logarithms: a tick labelled with
+// the real value at every power of ten, and unlabelled minor ticks at 2x..9x between them.
+type log10Ticks struct{}
+
+func (log10Ticks) Ticks(minValue, maxValue float64) []plot.Tick {
+	const (
+		base       = 10
+		firstMinor = 2
+	)
+	var ticks []plot.Tick
+	for e := math.Floor(minValue); e <= maxValue; e++ {
+		if e >= minValue {
+			ticks = append(ticks, plot.Tick{Value: e, Label: strconv.FormatFloat(math.Pow(base, e), 'g', -1, 64)})
+		}
+		for m := float64(firstMinor); m < base; m++ {
+			if v := e + math.Log10(m); v >= minValue && v <= maxValue {
+				ticks = append(ticks, plot.Tick{Value: v, Label: ""})
+			}
+		}
+	}
+	return ticks
+}
+
+// log10 returns the series with every value, and the ends of its error bar, replaced by
+// their decimal logarithm. All of them must be above zero (see allPositive).
+func (s series) log10() series {
+	out := series{XYs: make(plotter.XYs, len(s.XYs)), errs: make(plotter.YErrors, len(s.errs))}
+	for i, xy := range s.XYs {
+		y := math.Log10(xy.Y)
+		out.XYs[i] = plotter.XY{X: xy.X, Y: y}
+		out.errs[i].Low = y - math.Log10(xy.Y-s.errs[i].Low)
+		out.errs[i].High = math.Log10(xy.Y+s.errs[i].High) - y
+	}
+	return out
+}
+
+// allPositive reports whether every point, with its downward error bar, is above zero.
+func (s series) allPositive() bool {
+	for i, xy := range s.XYs {
+		if xy.Y-s.errs[i].Low <= 0 {
+			return false
+		}
+	}
+	return true
 }
 
 // newSeries extracts metric m for series index idx from every run, sorted by dataset size.
@@ -158,10 +226,22 @@ func generateGraph(comparison *benchmark.Comparison, m metric, outputPath string
 	p.Title.Text = "Benchmark Comparison: " + comparison.Name + m.titleSuffix
 	p.X.Label.Text = xAxisLabel
 	p.Y.Label.Text = m.yLabel
+	if m.logY {
+		// The values are plotted as their decimal logarithm on a linear axis, with ticks
+		// labelled as powers of ten. plot.LogScale is not used: with it gonum places the
+		// axis label by the arithmetic middle of the range and shrinks the plot to fit it.
+		p.Y.Tick.Marker = log10Ticks{}
+	}
 
 	for idx, ser := range comparison.Series {
 		style := styles[idx%len(styles)]
 		data := newSeries(comparison.Runs, idx, m)
+		if m.logY {
+			if !data.allPositive() {
+				return fmt.Errorf("%q has a value that is not above zero, which a log scale cannot show", ser.Name)
+			}
+			data = data.log10()
+		}
 
 		line, pts, err := plotter.NewLinePoints(data.XYs)
 		if err != nil {
@@ -187,6 +267,11 @@ func generateGraph(comparison *benchmark.Comparison, m metric, outputPath string
 	}
 	p.Legend.Top = true
 	p.Legend.Left = true
+	if m.logY {
+		// Room below the lowest point, and above the highest one for the legend.
+		p.Y.Min -= math.Log10(logPadBelow)
+		p.Y.Max += math.Log10(logPadAbove)
+	}
 
 	p.Add(plotter.NewGrid())
 

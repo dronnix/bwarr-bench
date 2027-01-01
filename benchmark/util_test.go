@@ -9,6 +9,12 @@ import (
 	"time"
 )
 
+// Names of the two libraries in series and sub-test labels.
+const (
+	nameBwarr = "bwarr"
+	nameBtree = "btree"
+)
+
 func TestGenerateRandomDataset_Reproducibility(t *testing.T) {
 	const count = 1000
 	const seed = 42
@@ -90,8 +96,8 @@ func TestComparisonExecute(t *testing.T) {
 	comparison := Comparison{
 		Name: "Test",
 		Series: []Series{
-			{Name: "bwarr", Func: BenchBWArrInsert},
-			{Name: "btree", Func: BenchBTreeInsert},
+			{Name: nameBwarr, Func: BenchBWArrInsert},
+			{Name: nameBtree, Func: BenchBTreeInsert},
 		},
 		Runs: []Run{
 			{
@@ -134,6 +140,65 @@ func TestComparisonExecute(t *testing.T) {
 			t.Errorf("%s: AllocBytesPerOp is zero", name)
 		}
 	}
+}
+
+// TestComparisonExecute_Datasets checks that Execute gives every run without values
+// its own dataset while it is measured and only then, and leaves the caller's values alone.
+func TestComparisonExecute_Datasets(t *testing.T) {
+	oneBenchIteration(t)
+
+	type seen struct {
+		n     int
+		first int64
+	}
+	var got []seen
+	record := func(_ *testing.B, p Params) {
+		if len(got) == 0 || got[len(got)-1].n != len(p.InitValues) {
+			got = append(got, seen{len(p.InitValues), p.InitValues[0]})
+		}
+	}
+	series := []Series{{Name: nameBwarr, Func: record}}
+
+	t.Run("default random dataset", func(t *testing.T) {
+		got = nil
+		c := Comparison{Series: series, Runs: []Run{{Params: Params{ElementsToApply: 100}}, {Params: Params{ElementsToApply: 300}}}}
+		c.Execute(1)
+
+		want100 := GenerateRandomDataset(100, Seed, math.MaxInt64)
+		want300 := GenerateRandomDataset(300, Seed, math.MaxInt64)
+		if !slices.Equal(got, []seen{{100, want100[0]}, {300, want300[0]}}) {
+			t.Errorf("benchmarks saw datasets %v, want the default random ones of 100 and 300 values", got)
+		}
+		for i, r := range c.Runs {
+			if r.InitValues != nil {
+				t.Errorf("run %d still holds its dataset after Execute", i)
+			}
+			if len(r.Results) != 1 {
+				t.Errorf("run %d has %d results, want 1", i, len(r.Results))
+			}
+		}
+	})
+
+	t.Run("own generator", func(t *testing.T) {
+		got = nil
+		c := Comparison{Series: series, Dataset: GenerateDecreasingDataset, Runs: []Run{{Params: Params{ElementsToApply: 50}}}}
+		c.Execute(1)
+		if !slices.Equal(got, []seen{{50, 49}}) {
+			t.Errorf("benchmarks saw datasets %v, want the decreasing one of 50 values", got)
+		}
+	})
+
+	t.Run("values set by the caller are used and kept", func(t *testing.T) {
+		got = nil
+		c := Comparison{Series: series, Runs: []Run{{Params: Params{ElementsToApply: 2, InitValues: []int64{7, 8, 9}}}}}
+		c.Execute(1)
+		if !slices.Equal(got, []seen{{3, 7}}) {
+			t.Errorf("benchmarks saw datasets %v, want the caller's 3 values", got)
+		}
+		if len(c.Runs[0].InitValues) != 3 {
+			t.Errorf("the caller's values were dropped")
+		}
+	})
 }
 
 func TestAggregate(t *testing.T) {
@@ -312,7 +377,7 @@ func TestMixedBenchesRun(t *testing.T) {
 
 	const n = 3000
 	params := Params{ElementsToApply: n, InitValues: GenerateMixedDataset(n)}
-	for name, f := range map[string]Func{"bwarr": BenchBWArrMixed, "btree": BenchBTreeMixed} {
+	for name, f := range map[string]Func{nameBwarr: BenchBWArrMixed, nameBtree: BenchBTreeMixed} {
 		r := testing.Benchmark(func(b *testing.B) { f(b, params) }) //nolint:thelper // Test-side runner
 		if r.N == 0 {
 			t.Errorf("%s: benchmark did not run (N = 0)", name)
@@ -362,6 +427,91 @@ func TestAggregate_HeldBytes(t *testing.T) {
 	}
 	if got := Aggregate([]testing.BenchmarkResult{{N: 1, T: time.Millisecond}}).HeldBytesPerOp; got != 0 { //nolint:exhaustruct // No Extra on purpose
 		t.Errorf("HeldBytesPerOp without the metric = %d, want 0", got)
+	}
+}
+
+// TestLatencyMeter checks that a pass reports its longest delay between two ticks, and
+// that the reported value is the median of the pass maxima.
+func TestLatencyMeter(t *testing.T) {
+	t.Run("a pass keeps its longest delay", func(t *testing.T) {
+		const slow = 5 * time.Millisecond
+		var l latencyMeter
+		l.begin()
+		l.tick()
+		time.Sleep(slow) // The slow "insert": Sleep never returns early
+		l.tick()
+		l.tick()
+		l.end()
+		if len(l.maxima) != 1 || l.maxima[0] < slow {
+			t.Errorf("pass maxima = %v, want one value of at least %v", l.maxima, slow)
+		}
+	})
+
+	t.Run("begin resets the pass", func(t *testing.T) {
+		var l latencyMeter
+		l.begin()
+		time.Sleep(time.Millisecond)
+		l.tick()
+		l.end()
+		l.begin()
+		l.end()
+		if l.maxima[1] != 0 {
+			t.Errorf("a pass without ticks has maximum %v, want 0", l.maxima[1])
+		}
+	})
+
+	t.Run("median of the pass maxima", func(t *testing.T) {
+		tests := []struct {
+			maxima []time.Duration
+			want   time.Duration
+		}{
+			{nil, 0},
+			{[]time.Duration{7}, 7},
+			{[]time.Duration{9, 1}, 5}, // Even count: the mean of the two middle values
+			{[]time.Duration{8, 2, 900, 4}, 6},
+			{[]time.Duration{5, 900, 3}, 5}, // One outlier does not move it
+			{[]time.Duration{4, 1, 3, 2, 800}, 3},
+		}
+		for _, tt := range tests {
+			l := latencyMeter{maxima: tt.maxima} //nolint:exhaustruct // Only the field under test
+			if got := l.median(); got != tt.want {
+				t.Errorf("median(%v) = %v, want %v", tt.maxima, got, tt.want)
+			}
+		}
+	})
+}
+
+// TestBenchesReportMaxLatency checks that both latency benchmarks report the longest
+// insert, and that it is plausible: longer than nothing, shorter than the whole build.
+func TestBenchesReportMaxLatency(t *testing.T) {
+	oneBenchIteration(t)
+
+	const n = 30000
+	params := Params{ElementsToApply: n, InitValues: GenerateRandomDataset(n, Seed, math.MaxInt64)}
+	for name, f := range map[string]Func{nameBwarr: BenchBWArrInsertLatency, nameBtree: BenchBTreeInsertLatency} {
+		r := testing.Benchmark(func(b *testing.B) { f(b, params) }) //nolint:thelper // Test-side runner
+		lat, ok := r.Extra[MaxLatencyMetric]
+		if !ok {
+			t.Errorf("%s: metric %q is not reported", name, MaxLatencyMetric)
+			continue
+		}
+		if lat <= 0 || lat >= float64(r.NsPerOp()) {
+			t.Errorf("%s: max latency %v ns, want above 0 and below the whole build (%d ns)", name, lat, r.NsPerOp())
+		}
+	}
+}
+
+func TestAggregate_MaxLatency(t *testing.T) {
+	sample := func(lat float64) testing.BenchmarkResult {
+		return testing.BenchmarkResult{N: 1, T: time.Millisecond, Extra: map[string]float64{MaxLatencyMetric: lat}} //nolint:exhaustruct // Only the fields under test
+	}
+	got := Aggregate([]testing.BenchmarkResult{sample(100), sample(600), sample(200)})
+	if got.MaxLatency != 300 || got.MaxLatencyMin != 100 || got.MaxLatencyMax != 600 {
+		t.Errorf("max latency mean/min/max = %v/%v/%v, want 300ns/100ns/600ns", got.MaxLatency, got.MaxLatencyMin, got.MaxLatencyMax)
+	}
+	none := Aggregate([]testing.BenchmarkResult{{N: 1, T: time.Millisecond}}) //nolint:exhaustruct // No Extra on purpose
+	if none.MaxLatency != 0 || none.MaxLatencyMin != 0 || none.MaxLatencyMax != 0 {
+		t.Errorf("max latency without the metric = %v/%v/%v, want 0", none.MaxLatency, none.MaxLatencyMin, none.MaxLatencyMax)
 	}
 }
 

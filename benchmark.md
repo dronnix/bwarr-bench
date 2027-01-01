@@ -10,13 +10,15 @@ Performance comparison between [BWArr](https://github.com/dronnix/bwarr) and [Go
 - Repetitions: 5 per data point, bwarr and btree interleaved; graphs show the mean, error bars show min..max
 - GC: a full `runtime.GC()` runs in every setup window right before timing starts. GC cycles caused by the timed operation's own allocations are included in its time
 - Memory: "allocated bytes" counts every byte allocated during the timed operation, including bytes that were freed again. "Held memory" is the live heap the data structure occupies after the operation and a full GC: the memory your data really costs. It is measured for case 1 and for the mixed workload
+- Max insert latency: the longest delay between two consecutive inserts while a structure grows from empty to N. It is measured in case 4, in a separate build with a clock read after every insert (about 10 ns per insert), and reported as `max-ns/insert`
+- Datasets: each data point is measured with only its own dataset on the heap, so its GC behaviour does not depend on the other sizes or on which other comparisons are selected
 - Raw per-repetition results: [results/benchmarks.txt](results/benchmarks.txt) (Go benchmark format, readable by `benchstat`)
 
 ---
 
 ## Write Operations
 
-Insertion is split into two cases, because the two libraries do not offer the same
+Insertion is split into several cases, because the two libraries do not offer the same
 insert operations and a fair comparison depends on what the caller needs.
 
 ### Case 1: Insert, duplicates allowed
@@ -83,6 +85,63 @@ random keys, and bwarr's time is the same for increasing and decreasing input.
 
 ![Increasing sequence](images/insert_increasing_sequence.png)
 ![Decreasing sequence](images/insert_decreasing_sequence.png)
+
+---
+
+### Case 4: Max latency of a single insert
+
+Cases 1 to 3 report the time of the whole build, which is the amortized cost of an
+insert. This case shows how uneven single inserts are. It runs the build of case 1
+(bwarr `Insert` vs btree `ReplaceOrInsert`, unique random keys, both structures start
+empty) and reports the longest delay between two consecutive inserts.
+
+The two libraries differ a lot here. A bwarr insert is O(log N) amortized, but not in
+the worst case. The insert that makes the number of elements a power of two merges all
+existing segments into one new top segment, so this single call moves every element:
+O(N). It also allocates that segment. A btree insert is O(log N) in the worst case: it
+splits at most one node per tree level.
+
+| N | bwarr | btree |
+|---|---|---|
+| 100K | 0.51 ms | 0.009 ms |
+| 250K | 1.03 ms | 0.042 ms |
+| 500K | 2.06 ms | 0.068 ms |
+| 1M | 4.25 ms | 0.089 ms |
+| 2M | 8.36 ms | 0.11 ms |
+| 4M | 16.7 ms | 0.13 ms |
+
+bwarr's longest insert doubles when N doubles. It is insert number 2^k, where 2^k is
+the largest power of two not above N (number 2,097,152 for N = 4M), and it costs about
+8 ns per element of the new top segment. Shorter spikes follow the same rule: insert
+number i merges as many elements as the largest power of two that divides i. On the
+way to 4M, inserts number 2^20 and 3 * 2^20 take about 8 ms each, the four odd
+multiples of 2^19 about 4 ms each, and so on. The average stays at 81 ns per insert
+(case 1), because long inserts are rare: only one insert in 1024 merges 1024 elements
+or more.
+
+btree's longest insert grows slowly with N, from 0.009 ms at 100K to 0.13 ms at 4M,
+and it differs more between repetitions than bwarr's (0.10 to 0.17 ms at 4M). The
+cause is the garbage collector, not the tree: the tree's own allocations start GC
+cycles during the build, and a cycle delays single inserts. In separate checks the
+longest inserts were at the same position in every pass, and they became 2 to 3 times
+shorter when the process held about 60 MB of other live data, which makes GC cycles
+rare.
+
+Use this case if you have a latency budget per operation: with bwarr a single insert
+can take as long as a merge of the whole collection.
+
+**What's measured:** the longest delay between the ends of two consecutive inserts in
+one build from empty to N (one pass), in milliseconds. The value of a repetition is the
+median over its passes (more than 100 passes at 100K, 2 or 3 at 4M), so a rare hiccup of the
+machine does not decide the result. GC is enabled, as in the other benchmarks
+
+**Setup:** as in case 1. The total time of this build is not comparable with case 1,
+because it includes one clock read per insert
+
+The Y axis of the graph is logarithmic, because the two libraries differ by one to two
+orders of magnitude.
+
+![Max latency of a single insert](images/insert_max_latency.png)
 
 ---
 
