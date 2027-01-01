@@ -75,17 +75,18 @@ func main() {
 		log.Fatalf("Error: %v", err)
 	}
 
-	// Datasets are generated only now, only for the selected comparisons, and shared
-	// between them: every comparison uses the same seed and sizes, so the values are
-	// identical and the benchmarks only read them.
-	attachRuns(comparisons)
-
 	log.Printf("Running %d of %d comparisons (%d repetitions per point)...", len(comparisons), len(all), *count)
 
-	// Execute the selected comparisons
+	// Execute the selected comparisons. Each one gets its datasets right before it runs
+	// and gives them back right after, so it always runs with only its own data on the
+	// heap. Datasets of other comparisons would enlarge the live heap and change when
+	// the GC starts, and the results would depend on what else -bench selected.
 	for i := range comparisons {
-		log.Printf("Executing %s...", comparisons[i].Name)
-		comparisons[i].Execute(*count)
+		comp := &comparisons[i]
+		log.Printf("Executing %s...", comp.Name)
+		attachRuns(comp)
+		comp.Execute(*count)
+		releaseDatasets(comp)
 	}
 
 	// Write raw results before drawing, so a failure in plotting does not lose the data.
@@ -156,42 +157,43 @@ func primaryMetric(comp *benchmark.Comparison) metric {
 	return timeMetric()
 }
 
-// attachRuns gives every comparison one Run per size: its own Sizes if it has them,
-// the standard sizes otherwise. The default random
-// dataset for each size is generated once and shared by all comparisons that use it
-// (they only read it), so the cost is one copy of each size instead of one per
-// comparison, and nothing is allocated for comparisons that were filtered out.
-// A comparison with its own Dataset generator gets its own values.
-func attachRuns(comparisons []benchmark.Comparison) {
-	random := make(map[int][]int64, len(standardSizes()))
-	for i := range comparisons {
-		comp := &comparisons[i]
-		sizes := comp.Sizes
-		if sizes == nil {
-			sizes = standardSizes()
-		}
-		runs := make([]benchmark.Run, 0, len(sizes))
-		for _, n := range sizes {
-			var values []int64
-			if comp.Dataset != nil {
-				values = comp.Dataset(n)
-			} else {
-				if random[n] == nil {
-					random[n] = benchmark.GenerateRandomDataset(n, benchmark.Seed, math.MaxInt64)
-				}
-				values = random[n]
-			}
-			runs = append(runs, benchmark.Run{Params: benchmark.Params{
-				ElementsToApply: n,
-				InitValues:      values,
-			}})
-		}
-		comp.Runs = runs
+// attachRuns gives the comparison one Run per size: its own Sizes if it has them, the
+// standard sizes otherwise. The values come from its own Dataset generator if it has
+// one, and from the default random generator otherwise; that one is seeded, so every
+// comparison that uses it gets identical values.
+func attachRuns(comp *benchmark.Comparison) {
+	sizes := comp.Sizes
+	if sizes == nil {
+		sizes = standardSizes()
 	}
+	runs := make([]benchmark.Run, 0, len(sizes))
+	for _, n := range sizes {
+		var values []int64
+		if comp.Dataset != nil {
+			values = comp.Dataset(n)
+		} else {
+			values = benchmark.GenerateRandomDataset(n, benchmark.Seed, math.MaxInt64)
+		}
+		runs = append(runs, benchmark.Run{Params: benchmark.Params{
+			ElementsToApply: n,
+			InitValues:      values,
+		}})
+	}
+	comp.Runs = runs
+}
+
+// releaseDatasets drops the datasets of a finished comparison and collects them. The
+// runs keep their sizes and results, which is all that the results file and the graphs
+// need.
+func releaseDatasets(comp *benchmark.Comparison) {
+	for i := range comp.Runs {
+		comp.Runs[i].InitValues = nil
+	}
+	runtime.GC()
 }
 
 // buildComparisons defines every graph the tool produces. It returns metadata only;
-// datasets are attached later by attachRuns, after -list / -bench filtering.
+// datasets are attached later by attachRuns, one comparison at a time.
 func buildComparisons() []benchmark.Comparison {
 	return []benchmark.Comparison{
 		{

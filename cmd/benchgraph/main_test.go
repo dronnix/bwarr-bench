@@ -247,44 +247,41 @@ func TestBuildComparisons(t *testing.T) {
 	}
 }
 
-func TestAttachRuns_SharesDatasets(t *testing.T) {
-	comps := []benchmark.Comparison{{FileName: fileInsert}, {FileName: fileGet}} // names are not used here
-	attachRuns(comps)
+func TestAttachRuns_StandardSizes(t *testing.T) {
+	a := benchmark.Comparison{FileName: fileInsert}
+	b := benchmark.Comparison{FileName: fileGet}
+	attachRuns(&a)
+	attachRuns(&b)
 
 	sizes := standardSizes()
-	for i := range comps {
-		c := &comps[i]
-		if len(c.Runs) != len(sizes) {
-			t.Fatalf("%s: %d runs, want %d", c.Name, len(c.Runs), len(sizes))
-		}
-		for j, r := range c.Runs {
-			if r.ElementsToApply != sizes[j] || len(r.InitValues) != sizes[j] {
-				t.Errorf("%s: run %d has %d elements / %d values, want %d", c.Name, j, r.ElementsToApply, len(r.InitValues), sizes[j])
-			}
-		}
+	if len(a.Runs) != len(sizes) {
+		t.Fatalf("%d runs, want %d", len(a.Runs), len(sizes))
 	}
-
-	// The same size shares one backing array across comparisons
-	for j := range sizes {
-		a, b := comps[0].Runs[j].InitValues, comps[1].Runs[j].InitValues
-		if &a[0] != &b[0] {
-			t.Errorf("size %d: datasets are not shared between comparisons", sizes[j])
+	for j, r := range a.Runs {
+		if r.ElementsToApply != sizes[j] || len(r.InitValues) != sizes[j] {
+			t.Errorf("run %d has %d elements / %d values, want %d", j, r.ElementsToApply, len(r.InitValues), sizes[j])
+		}
+		// The default dataset is seeded: every comparison gets the same values, each in
+		// its own copy, so that one comparison can release them without the other.
+		other := b.Runs[j].InitValues
+		if !slices.Equal(r.InitValues, other) {
+			t.Errorf("size %d: two comparisons got different default datasets", sizes[j])
+		}
+		if &r.InitValues[0] == &other[0] {
+			t.Errorf("size %d: two comparisons share one dataset", sizes[j])
 		}
 	}
 }
 
 func TestAttachRuns_OwnSizes(t *testing.T) {
 	own := []int{3000, 6000}
-	comps := []benchmark.Comparison{{FileName: fileInsert}, {FileName: fileGet, Sizes: own}}
-	attachRuns(comps)
+	comp := benchmark.Comparison{FileName: fileGet, Sizes: own}
+	attachRuns(&comp)
 
-	if got, want := len(comps[0].Runs), len(standardSizes()); got != want {
-		t.Errorf("comparison without Sizes: %d runs, want %d", got, want)
+	if len(comp.Runs) != len(own) {
+		t.Fatalf("comparison with Sizes: %d runs, want %d", len(comp.Runs), len(own))
 	}
-	if len(comps[1].Runs) != len(own) {
-		t.Fatalf("comparison with Sizes: %d runs, want %d", len(comps[1].Runs), len(own))
-	}
-	for j, r := range comps[1].Runs {
+	for j, r := range comp.Runs {
 		if r.ElementsToApply != own[j] || len(r.InitValues) != own[j] {
 			t.Errorf("run %d has %d elements / %d values, want %d", j, r.ElementsToApply, len(r.InitValues), own[j])
 		}
@@ -292,20 +289,34 @@ func TestAttachRuns_OwnSizes(t *testing.T) {
 }
 
 func TestAttachRuns_OwnDataset(t *testing.T) {
-	comps := []benchmark.Comparison{
-		{FileName: fileInsert},
-		{FileName: "insert_increasing_sequence", Dataset: benchmark.GenerateIncreasingDataset},
-	}
-	attachRuns(comps)
+	comp := benchmark.Comparison{FileName: "insert_increasing_sequence", Dataset: benchmark.GenerateIncreasingDataset}
+	attachRuns(&comp)
 
 	for j, n := range standardSizes() {
-		shared, own := comps[0].Runs[j].InitValues, comps[1].Runs[j].InitValues
+		own := comp.Runs[j].InitValues
 		if len(own) != n || own[0] != 0 || own[n-1] != int64(n-1) {
 			t.Errorf("size %d: own dataset is not the increasing sequence", n)
 		}
-		if &shared[0] == &own[0] {
-			t.Errorf("size %d: comparison with its own Dataset must not share the random one", n)
+	}
+}
+
+func TestReleaseDatasets(t *testing.T) {
+	comp := benchmark.Comparison{FileName: fileGet, Sizes: []int{3000, 6000}}
+	attachRuns(&comp)
+	comp.Runs[1].Results = []benchmark.Result{{AllocsPerOp: 7}}
+	releaseDatasets(&comp)
+
+	if len(comp.Runs) != 2 {
+		t.Fatalf("%d runs after release, want 2", len(comp.Runs))
+	}
+	for j, r := range comp.Runs {
+		if r.InitValues != nil {
+			t.Errorf("run %d still holds its dataset", j)
 		}
+	}
+	// Sizes and results are what the results file and the graphs read afterwards.
+	if comp.Runs[1].ElementsToApply != 6000 || comp.Runs[1].Results[0].AllocsPerOp != 7 {
+		t.Errorf("release changed the size or the results: %+v", comp.Runs[1])
 	}
 }
 

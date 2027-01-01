@@ -11,6 +11,7 @@ Performance comparison between [BWArr](https://github.com/dronnix/bwarr) and [Go
 - GC: a full `runtime.GC()` runs in every setup window right before timing starts. GC cycles caused by the timed operation's own allocations are included in its time
 - Memory: "allocated bytes" counts every byte allocated during the timed operation, including bytes that were freed again. "Held memory" is the live heap the data structure occupies after the operation and a full GC: the memory your data really costs. It is measured for case 1 and for the mixed workload
 - Max insert latency: the longest delay between two consecutive inserts while a structure grows from empty to N. It is measured in case 4, in a separate build with a clock read after every insert (about 10 ns per insert), and reported as `max-ns/insert`
+- Datasets: each comparison runs with only its own datasets on the heap, so its GC behaviour does not depend on which other comparisons are selected
 - Raw per-repetition results: [results/benchmarks.txt](results/benchmarks.txt) (Go benchmark format, readable by `benchstat`)
 
 ---
@@ -102,12 +103,12 @@ splits at most one node per tree level.
 
 | N | bwarr | btree |
 |---|---|---|
-| 100K | 0.50 ms | 0.009 ms |
-| 250K | 1.03 ms | 0.018 ms |
-| 500K | 2.05 ms | 0.019 ms |
-| 1M | 4.04 ms | 0.024 ms |
-| 2M | 8.14 ms | 0.028 ms |
-| 4M | 16.4 ms | 0.19 ms |
+| 100K | 0.51 ms | 0.008 ms |
+| 250K | 1.04 ms | 0.018 ms |
+| 500K | 2.06 ms | 0.020 ms |
+| 1M | 4.12 ms | 0.025 ms |
+| 2M | 8.29 ms | 0.032 ms |
+| 4M | 16.6 ms | 0.17 ms |
 
 bwarr's longest insert doubles when N doubles. It is insert number 2^k, where 2^k is
 the largest power of two not above N (number 2,097,152 for N = 4M), and it costs about
@@ -119,10 +120,10 @@ multiples of 2^19 about 4 ms each, and so on. The average stays at 81 ns per ins
 or more.
 
 btree's longest insert is 0.02 to 0.03 ms up to 2M. At 4M it is larger and less
-stable: 0.16 to 0.24 ms over the repetitions here, and about 0.1 ms in other runs. In a
-separate check its longest inserts were at the
-same position in every pass, which points to a GC cycle caused by the tree's own
-allocations and not to the insert itself.
+stable: 0.10 to 0.23 ms over the repetitions. The cause is the garbage collector, not
+the tree. In separate checks the longest inserts were at the same position in every
+pass, and their size depended on how much other live memory the process held: with
+226 MB of extra live data the 4M value dropped to 0.08 ms.
 
 Use this case if you have a latency budget per operation: with bwarr a single insert
 can take as long as a merge of the whole collection.

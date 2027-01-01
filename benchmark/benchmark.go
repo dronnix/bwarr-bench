@@ -379,6 +379,10 @@ func BenchBWArrInsertLatency(b *testing.B, params Params) {
 			bwa.Insert(v)
 			lat.tick()
 		}
+
+		// Stopped here and left stopped for report: the meter's own bookkeeping must
+		// not be charged to ns/op, B/op and allocs/op.
+		b.StopTimer()
 		lat.end()
 	}
 	lat.report(b)
@@ -405,6 +409,10 @@ func BenchBTreeInsertLatency(b *testing.B, params Params) {
 			tree.ReplaceOrInsert(v)
 			lat.tick()
 		}
+
+		// Stopped here and left stopped for report: the meter's own bookkeeping must
+		// not be charged to ns/op, B/op and allocs/op.
+		b.StopTimer()
 		lat.end()
 	}
 	lat.report(b)
